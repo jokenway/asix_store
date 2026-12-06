@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varian Logo Opsi 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --wood:#633806; --ink:#412402; --honey:#fac775; --amber:#c98a3b; --cream:#fbf3e4; --line:#f0d9b0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #f6efe2; color: var(--ink); }
+  header { max-width: 1180px; margin: 0 auto; padding: 36px 16px 8px; }
+  h1 { font-family: 'Playfair Display', serif; font-size: 34px; margin: 0 0 6px; }
+  header p { margin: 0; color: #6b4a22; max-width: 760px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .card-head { padding: 18px 20px 6px; }
+  .card-head .num { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--amber); }
+  .card-head h2 { font-family: 'Playfair Display', serif; font-size: 22px; margin: 2px 0 4px; }
+  .card-head p { margin: 0; font-size: 14px; color: #6b4a22; line-height: 1.5; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; }
+  .pair > div { padding: 18px; display: flex; align-items: center; justify-content: center; }
+  .light { background: var(--cream); color: var(--wood); --accent: var(--amber); }
+  .dark { background: var(--wood); color: var(--cream); --accent: var(--honey); }
+  .mark { width: 100%; max-width: 300px; height: auto; display: block; }
+  .bar { background: var(--wood); color: var(--cream); --accent: var(--honey); display: flex; align-items: center; gap: 14px; padding: 12px 18px; }
+  .bar .mark { width: auto; height: 46px; max-width: none; }
+  .bar .search { flex: 1; height: 36px; border-radius: 999px; background: #fff; color: #8a7a62; font-size: 13px; display: flex; align-items: center; padding: 0 14px; }
+  .serif { font-family: 'Playfair Display', serif; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Opsi 1: variasi siluet gitar</h1>
+  <p>Tata letak sama seperti Opsi 1 (lekuk badan memeluk tulisan ASIX, leher memanjang ke kanan), dengan siluet gitar yang berbeda. Strip gelap di bawah setiap kartu menunjukkan logo di header aplikasi dalam ukuran sebenarnya.</p>
+</header>
+<main id="main"></main>
+
+<script>
+  // Bagian yang sama untuk semua varian: tulisan dan tagline.
+  const TEKS = `
+    <text x="122" y="194" class="serif" font-size="62" font-weight="700" fill="currentColor" letter-spacing="2">ASIX</text>
+    <text x="126" y="222" font-family="Inter, sans-serif" font-size="15" font-weight="600" letter-spacing="7" fill="var(--accent)">GUITAR STORE</text>`
+  const S = (d, w = 6) => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`
+  const DOT = (x, y, r = 4) => `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--accent)"/>`
+
+  const VARIAN = [
+    {
+      judul: 'Akustik',
+      desc: 'Badan gitar akustik berbentuk angka 8 dengan lubang suara, kepala 3+3 dengan pasak beraksen madu. Paling cocok dengan barang yang kebanyakan gitar akustik.',
+      svg:
+        S('M156 206 C84 216 26 192 26 142 C26 96 62 70 104 76 C126 80 134 96 154 96 C170 96 178 80 198 80 C220 80 230 98 228 110', 6.5) +
+        S('M228 124 C228 134 220 140 208 140', 4.5) +
+        S('M228 110 L452 80', 5) + S('M228 124 L442 100', 3.5) +
+        S('M452 80 L502 74 C510 74 512 92 504 94 L442 100', 5) +
+        `<circle cx="192" cy="121" r="12" fill="none" stroke="var(--accent)" stroke-width="3.5"/>` +
+        DOT(466, 72) + DOT(482, 70) + DOT(498, 68) + DOT(462, 104) + DOT(478, 102) + DOT(494, 100),
+    },
+    {
+      judul: 'Elektrik ramping',
+      desc: 'Model double-cutaway seperti referensimu tapi lebih halus: tanduk atas runcing, tanduk bawah melengkung di bawah leher, kepala gitar 6 sebaris.',
+      svg:
+        S('M168 206 C96 218 26 196 24 142 C22 96 52 60 96 62 C126 64 140 82 166 78 C186 75 194 48 222 46 C240 45 244 60 228 68 C212 76 202 90 214 104', 6.5) +
+        S('M216 124 C206 128 204 136 214 142', 4.5) +
+        S('M214 104 L456 76', 5) + S('M216 124 L444 98', 3.5) +
+        S('M456 76 C466 64 480 60 504 62 C516 64 516 76 506 80 C490 86 476 86 462 94 L444 98', 5) +
+        DOT(470, 72, 3.2) + DOT(480, 70, 3.2) + DOT(490, 68, 3.2) + DOT(500, 67, 3.2),
+    },
+    {
+      judul: 'Single-cutaway',
+      desc: 'Badan tebal membulat dengan satu cutaway di bawah leher dan kepala gitar model "open book". Kesan klasik rock dan lebih berat.',
+      svg:
+        S('M160 206 C90 216 28 194 28 142 C28 94 64 64 112 66 C152 68 182 80 204 94 C214 100 220 104 222 108', 6.5) +
+        S('M224 126 C214 130 210 136 216 142', 4.5) +
+        S('M222 108 L454 78', 5) + S('M224 126 L442 98', 3.5) +
+        S('M454 78 C470 66 494 62 508 70 C514 80 504 92 490 92 C470 92 456 96 442 98', 5) +
+        `<rect x="178" y="104" width="22" height="10" rx="3" fill="var(--accent)"/>` +
+        DOT(470, 74) + DOT(488, 70) + DOT(470, 96) + DOT(488, 92),
+    },
+    {
+      judul: 'Klasik',
+      desc: 'Badan klasik yang lebih bulat dan simetris, rosette bertitik di lubang suara, kepala gitar berlubang khas gitar senar nilon. Paling elegan dan "butik".',
+      svg:
+        S('M156 206 C86 216 30 194 30 144 C30 100 64 74 104 80 C128 84 136 98 156 98 C176 98 184 82 204 82 C226 82 234 100 232 112', 6.5) +
+        S('M232 126 C232 136 224 142 212 142', 4.5) +
+        S('M232 112 L450 82', 5) + S('M232 126 L444 100', 3.5) +
+        S('M450 82 L506 76 L508 96 L444 100', 5) +
+        S('M462 84 L496 80 M464 94 L498 90', 3) +
+        `<circle cx="196" cy="122" r="13" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="3 3"/>`,
+    },
+  ]
+
+  const svg = (inner, cls = 'mark') => `<svg class="${cls}" viewBox="0 0 520 230" aria-hidden="true">${inner}${TEKS}</svg>`
+  const main = document.getElementById('main')
+  VARIAN.forEach((v, i) => {
+    const el = document.createElement('section')
+    el.className = 'card'
+    el.innerHTML = `
+      <div class="card-head"><span class="num">VARIAN ${String.fromCharCode(65 + i)}</span><h2>${v.judul}</h2><p>${v.desc}</p></div>
+      <div class="pair"><div class="light">${svg(v.svg)}</div><div class="dark">${svg(v.svg)}</div></div>
+      <div class="bar">${svg(v.svg)}<div class="search">Cari gitar, merk, pick, capo…</div></div>`
+    main.appendChild(el)
+  })
+</script>
+</body>
+</html>

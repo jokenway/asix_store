@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opsi Logo Asix Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --wood:#633806; --ink:#412402; --honey:#fac775; --amber:#c98a3b; --cream:#fbf3e4; --line:#f0d9b0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #f6efe2; color: var(--ink); }
+  header { max-width: 1180px; margin: 0 auto; padding: 36px 16px 8px; }
+  h1 { font-family: 'Playfair Display', serif; font-size: 34px; margin: 0 0 6px; }
+  header p { margin: 0; color: #6b4a22; }
+  main { max-width: 1180px; margin: 0 auto; padding: 16px; display: grid; gap: 18px; }
+  .opt { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: grid; grid-template-columns: 1.1fr 1fr 1fr .9fr; }
+  .opt > div { padding: 22px; display: flex; flex-direction: column; justify-content: center; }
+  .info h2 { font-family: 'Playfair Display', serif; font-size: 24px; margin: 4px 0 6px; }
+  .info .num { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--amber); }
+  .info p { margin: 0; font-size: 14px; line-height: 1.55; color: #6b4a22; }
+  .light { background: var(--cream); align-items: center; gap: 12px; }
+  .dark { background: var(--wood); align-items: center; gap: 12px; }
+  .lockup { display: flex; align-items: center; gap: 12px; }
+  .lockup svg { width: 56px; height: 56px; flex-shrink: 0; }
+  .word { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 26px; line-height: 1; }
+  .word small { display: block; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; margin-top: 4px; opacity: .75; }
+  .light .word { color: var(--wood); }
+  .dark .word { color: var(--cream); }
+  .big svg { width: 120px; height: 120px; }
+  .small { background: #fff; align-items: center; gap: 14px; border-left: 1px solid var(--line); }
+  .sizes { display: flex; align-items: end; gap: 14px; }
+  .sizes svg:nth-child(1) { width: 48px; height: 48px; }
+  .sizes svg:nth-child(2) { width: 32px; height: 32px; }
+  .sizes svg:nth-child(3) { width: 16px; height: 16px; }
+  .tab { display: flex; align-items: center; gap: 6px; background: #ece6dc; border-radius: 8px 8px 0 0; padding: 6px 10px; font-size: 12px; color: #444; }
+  .tab svg { width: 16px; height: 16px; }
+  .cap { font-size: 11px; color: #8a7a62; }
+  @media (max-width: 900px) { .opt { grid-template-columns: 1fr 1fr; } .info { grid-column: 1 / -1; } .small { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Opsi logo gitar abstrak</h1>
+  <p>Lima arah untuk Asix Store, memakai palet kayu hangat yang sama. Tiap opsi ditampilkan di latar terang, latar gelap (seperti header), dan ukuran kecil.</p>
+</header>
+
+<!-- Simbol didefinisikan sekali, lalu dipakai ulang dengan <use>. "currentColor" = warna utama, var(--accent) = aksen. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 1. Lubang suara: lingkaran soundhole dilintasi 6 senar -->
+    <symbol id="l1" viewBox="0 0 64 64">
+      <rect x="2" y="2" width="60" height="60" rx="16" fill="currentColor"/>
+      <circle cx="32" cy="34" r="15" fill="var(--hole, #2b1a0b)"/>
+      <circle cx="32" cy="34" r="19" fill="none" stroke="var(--accent, #fac775)" stroke-width="2.5"/>
+      <g stroke="var(--accent, #fac775)" stroke-width="1.6" stroke-linecap="round">
+        <line x1="24.5" y1="9" x2="24.5" y2="55"/><line x1="27.5" y1="9" x2="27.5" y2="55"/><line x1="30.5" y1="9" x2="30.5" y2="55"/>
+        <line x1="33.5" y1="9" x2="33.5" y2="55"/><line x1="36.5" y1="9" x2="36.5" y2="55"/><line x1="39.5" y1="9" x2="39.5" y2="55"/>
+      </g>
+    </symbol>
+
+    <!-- 2. Pick berleher: bentuk pick dengan leher gitar sebagai ruang negatif -->
+    <symbol id="l2" viewBox="0 0 64 64">
+      <path d="M32 4 C50 4 58 14 54 28 C50 42 39 55 32 60 C25 55 14 42 10 28 C6 14 14 4 32 4 Z" fill="currentColor"/>
+      <rect x="29" y="4" width="6" height="34" fill="var(--accent, #fac775)"/>
+      <rect x="26.5" y="2" width="11" height="9" rx="2.5" fill="var(--accent, #fac775)"/>
+      <circle cx="32" cy="44" r="6.5" fill="var(--accent, #fac775)"/>
+      <g stroke="currentColor" stroke-width="1.2"><line x1="29" y1="18" x2="35" y2="18"/><line x1="29" y1="25" x2="35" y2="25"/><line x1="29" y1="31" x2="35" y2="31"/></g>
+    </symbol>
+
+    <!-- 3. Lekuk badan: garis tunggal membentuk siluet badan gitar + leher -->
+    <symbol id="l3" viewBox="0 0 64 64">
+      <path d="M32 26 C24 26 20 29 20.5 34.5 C21 38 23.5 39.5 23 42 C22.5 44.5 17 46.5 17.5 52 C18 58 25 61 32 61 C39 61 46 58 46.5 52 C47 46.5 41.5 44.5 41 42 C40.5 39.5 43 38 43.5 34.5 C44 29 40 26 32 26 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+      <line x1="32" y1="4" x2="32" y2="44" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="32" cy="45" r="4.5" fill="var(--accent, #c98a3b)"/>
+      <path d="M27 6 h10" stroke="var(--accent, #c98a3b)" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 4. Monogram A: huruf A dari dua leher gitar, palangnya lubang suara -->
+    <symbol id="l4" viewBox="0 0 64 64">
+      <path d="M32 5 L10 59" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+      <path d="M32 5 L54 59" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="32" cy="40" r="9.5" fill="var(--accent, #fac775)"/>
+      <circle cx="32" cy="40" r="4.2" fill="currentColor"/>
+      <g stroke="var(--accent, #fac775)" stroke-width="1.5" stroke-linecap="round" opacity=".9">
+        <line x1="22.5" y1="23" x2="27" y2="25"/><line x1="20" y1="30" x2="24.5" y2="32"/><line x1="41.5" y1="23" x2="37" y2="25"/><line x1="44" y1="30" x2="39.5" y2="32"/>
+      </g>
+    </symbol>
+
+    <!-- 5. Gelombang: badan gitar tersusun dari gelombang suara bertingkat -->
+    <symbol id="l5" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="30" fill="currentColor"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M22 41 C22 33 26 30 32 30 C38 30 42 33 42 41" stroke="var(--accent, #fac775)" stroke-width="3.5"/>
+        <path d="M16 45 C16 31 23 25 32 25 C41 25 48 31 48 45" stroke="var(--accent, #fac775)" stroke-width="3" opacity=".7"/>
+        <path d="M11 48 C11 29 20 20 32 20 C44 20 53 29 53 48" stroke="var(--accent, #fac775)" stroke-width="2.5" opacity=".4"/>
+      </g>
+      <rect x="30" y="7" width="4" height="34" rx="2" fill="var(--accent, #fac775)"/>
+      <circle cx="32" cy="45" r="5" fill="var(--accent, #fac775)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+  <section class="opt">
+    <div class="info">
+      <span class="num">OPSI 1</span>
+      <h2>Lubang suara</h2>
+      <p>Lingkaran soundhole yang dilintasi enam senar, di dalam kotak membulat. Paling mudah dikenali sebagai "gitar" bahkan di ukuran 16 px. Cocok sebagai ikon aplikasi.</p>
+    </div>
+    <div class="light"><div class="lockup big"><svg style="color:#633806;--accent:#fac775"><use href="#l1"/></svg></div>
+      <div class="lockup"><svg style="color:#633806;--accent:#fac775"><use href="#l1"/></svg><span class="word">Asix<small>Store</small></span></div></div>
+    <div class="dark"><div class="lockup big"><svg style="color:#fac775;--accent:#633806;--hole:#412402"><use href="#l1"/></svg></div>
+      <div class="lockup"><svg style="color:#fac775;--accent:#633806;--hole:#412402"><use href="#l1"/></svg><span class="word">Asix<small>Store</small></span></div></div>
+    <div class="small"><div class="sizes"><svg style="color:#633806;--accent:#fac775"><use href="#l1"/></svg><svg style="color:#633806;--accent:#fac775"><use href="#l1"/></svg><svg style="color:#633806;--accent:#fac775"><use href="#l1"/></svg></div>
+      <div class="tab"><svg style="color:#633806;--accent:#fac775"><use href="#l1"/></svg> Asix Store</div><span class="cap">48 · 32 · 16 px dan tab browser</span></div>
+  </section>
+
+  <section class="opt">
+    <div class="info">
+      <span class="num">OPSI 2</span>
+      <h2>Pick berleher</h2>
+      <p>Bentuk pick gitar dengan leher dan lubang suara sebagai ruang negatif. Menggabungkan gitar dan aksesoris dalam satu bentuk; nyambung dengan logo sekarang yang juga berbentuk pick.</p>
+    </div>
+    <div class="light"><div class="lockup big"><svg style="color:#633806;--accent:#fbf3e4"><use href="#l2"/></svg></div>
+      <div class="lockup"><svg style="color:#633806;--accent:#fbf3e4"><use href="#l2"/></svg><span class="word">Asix<small>Store</small></span></div></div>
+    <div class="dark"><div class="lockup big"><svg style="color:#fac775;--accent:#633806"><use href="#l2"/></svg></div>
+      <div class="lockup"><svg style="color:#fac775;--accent:#633806"><use href="#l2"/></svg><span class="word">Asix<small>Store</small></span></div></div>
+    <div class="small"><div class="sizes"><svg style="color:#633806;--accent:#fff"><use href="#l2"/></svg><svg style="color:#633806;--accent:#fff"><use href="#l2"/></svg><svg style="color:#633806;--accent:#fff"><use href="#l2"/></svg></div>
+      <div class="tab"><svg style="color:#633806;--accent:#ece6dc"><use href="#l2"/></svg> Asix Store</div><span class="cap">48 · 32 · 16 px dan tab browser</span></div>
+  </section>
+
+  <section class="opt">
+    <div class="info">
+      <span class="num">OPSI 3</span>
+      <h2>Lekuk badan</h2>
+      <p>Satu garis tebal membentuk siluet badan gitar dan lehernya, dengan titik aksen di lubang suara. Paling ringan dan elegan; terasa butik, cocok dengan judul serif.</p>
+    </div>
+    <div class="light"><div class="lockup big"><svg style="color:#633806;--accent:#c98a3b"><use href="#l3"/></svg></div>
+      <div class="lockup"><svg style="color:#633806;--accent:#c98a3b"><use href="#l3"/></svg><span class="word">Asix<small>Store</small></span></div></div>
+    <div class="dark"><div class="lockup big"><svg style="color:#fbf3e4;--accent:#fac775"><use href="#l3"/></svg></div>
+      <div class="lockup"><svg style="color:#fbf3e4;--accent:#fac775"><use href="#l3"/></svg><span class="word">Asix<small>Store</small></span></div></div>
+    <div class="small"><div class="sizes"><svg style="color:#633806;--accent:#c98a3b"><use href="#l3"/></svg><svg style="color:#633806;--accent:#c98a3b"><use href="#l3"/></svg><svg style="color:#633806;--accent:#c98a3b"><use href="#l3"/></svg></div>
+      <div class="tab"><svg style="color:#633806;--accent:#c98a3b"><use href="#l3"/></svg> Asix Store</div><span class="cap">Garis tipis mulai kurang jelas di 16 px</span></div>
+  </section>
+
+  <section class="opt">
+    <div class="info">
+      <span class="num">OPSI 4</span>
+      <h2>Monogram A</h2>
+      <p>Huruf A dari dua leher gitar dengan fret, dan palangnya diganti lubang suara. Langsung membawa nama "Asix"; kuat sebagai stempel, stiker, atau watermark foto barang.</p>
+    </div>
+    <div class="light"><div class="lockup big"><svg style="color:#633806;--accent:#c98a3b"><use href="#l4"/></svg></div>
+      <div class="lockup"><svg style="color:#633806;--accent:#c98a3b"><use href="#l4"/></svg><span class="word">Asix<small>Store</small></span></div></div>
+    <div class="dark"><div class="lockup big"><svg style="color:#fac775;--accent:#fbf3e4"><use href="#l4"/></svg></div>
+      <div class="lockup"><svg style="color:#fac775;--accent:#fbf3e4"><use href="#l4"/></svg><span class="word">Asix<small>Store</small></span></div></div>
+    <div class="small"><div class="sizes"><svg style="color:#633806;--accent:#c98a3b"><use href="#l4"/></svg><svg style="color:#633806;--accent:#c98a3b"><use href="#l4"/></svg><svg style="color:#633806;--accent:#c98a3b"><use href="#l4"/></svg></div>
+      <div class="tab"><svg style="color:#633806;--accent:#c98a3b"><use href="#l4"/></svg> Asix Store</div><span class="cap">48 · 32 · 16 px dan tab browser</span></div>
+  </section>
+
+  <section class="opt">
+    <div class="info">
+      <span class="num">OPSI 5</span>
+      <h2>Gelombang suara</h2>
+      <p>Badan gitar dibentuk dari tiga gelombang suara yang memudar, dengan leher di tengah. Paling "musikal" dan modern; menonjol sebagai lingkaran di header gelap.</p>
+    </div>
+    <div class="light"><div class="lockup big"><svg style="color:#633806;--accent:#fac775"><use href="#l5"/></svg></div>
+      <div class="lockup"><svg style="color:#633806;--accent:#fac775"><use href="#l5"/></svg><span class="word">Asix<small>Store</small></span></div></div>
+    <div class="dark"><div class="lockup big"><svg style="color:#fac775;--accent:#633806"><use href="#l5"/></svg></div>
+      <div class="lockup"><svg style="color:#fac775;--accent:#633806"><use href="#l5"/></svg><span class="word">Asix<small>Store</small></span></div></div>
+    <div class="small"><div class="sizes"><svg style="color:#633806;--accent:#fac775"><use href="#l5"/></svg><svg style="color:#633806;--accent:#fac775"><use href="#l5"/></svg><svg style="color:#633806;--accent:#fac775"><use href="#l5"/></svg></div>
+      <div class="tab"><svg style="color:#633806;--accent:#fac775"><use href="#l5"/></svg> Asix Store</div><span class="cap">Gelombang luar memudar di 16 px</span></div>
+  </section>
+</main>
+</body>
+</html>

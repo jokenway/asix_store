@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo Kunci G</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --wood:#633806; --ink:#412402; --honey:#fac775; --amber:#c98a3b; --cream:#fbf3e4; --line:#f0d9b0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #f6efe2; color: var(--ink); }
+  header { max-width: 1100px; margin: 0 auto; padding: 36px 16px 8px; }
+  h1 { font-family: 'Playfair Display', serif; font-size: 34px; margin: 0 0 6px; }
+  header p { margin: 0; color: #6b4a22; max-width: 760px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .card-head { padding: 18px 20px 8px; }
+  .card-head .num { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--amber); }
+  .card-head h2 { font-family: 'Playfair Display', serif; font-size: 22px; margin: 2px 0 4px; }
+  .card-head p { margin: 0; font-size: 14px; color: #6b4a22; line-height: 1.5; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; }
+  .pair > div { padding: 22px 10px; display: flex; align-items: center; justify-content: center; }
+  .light { background: var(--cream); color: var(--wood); --accent: var(--amber); --text: var(--ink); }
+  .dark { background: var(--wood); color: var(--cream); --accent: var(--honey); --text: var(--honey); }
+  .mark { height: 300px; width: auto; display: block; }
+  .bar { background: var(--wood); color: var(--cream); --accent: var(--honey); --text: var(--honey); display: flex; align-items: center; gap: 14px; padding: 8px 18px; }
+  .bar .mark { height: 64px; }
+  .bar .search { flex: 1; height: 38px; border-radius: 999px; background: #fff; color: #8a7a62; font-size: 13px; display: flex; align-items: center; padding: 0 14px; }
+  .note { font-size: 12px; color: #8a7a62; padding: 8px 20px 14px; }
+  .icons { display: flex; align-items: end; gap: 14px; padding: 14px 20px; border-top: 1px solid var(--line); color: var(--wood); --accent: var(--amber); --text: var(--ink); }
+  .icons svg { display: block; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Gitar kunci G dengan tulisan di dalam</h1>
+  <p>Opsi 3 sebelumnya (gitar garis tunggal, senar melengkung jadi kunci G), dengan badan bawah diperlebar supaya tulisan ASIX STORE muat di dalamnya.</p>
+</header>
+<main id="main"></main>
+
+<script>
+  // Gitar kunci G: viewBox 0 0 150 300. Badan bawah dibuat lebih lebar dari versi sebelumnya
+  // supaya ada ruang untuk tulisan di bawah kunci G.
+  const GITAR = `
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M64 24 C64 15 71 9 82 11 C87 12 89 16 86 20" stroke-width="3.2"/>
+      <rect x="64" y="20" width="19" height="34" rx="3.5" stroke-width="3.2"/>
+      <path d="M57 27 h7 M57 37 h7 M57 47 h7 M83 27 h7 M83 37 h7 M83 47 h7" stroke-width="2.6"/>
+      <path d="M68 54 V122" stroke-width="4.5"/>
+      <path d="M79 54 V76" stroke-width="4.5"/>
+      <path d="M79 76 C99 85 106 110 94 127 C85 140 64 143 57 160 C51 175 61 190 78 190 C95 190 102 172 93 160 C86 151 72 153 70 162" stroke-width="4"/>
+      <path d="M68 122 C44 126 32 141 34 160 C36 174 45 177 43 189 C41 200 18 210 20 236 C22 262 46 276 76 276" stroke-width="5.5"/>
+      <path d="M98 132 C118 141 121 160 114 175 C109 185 112 192 121 202 C134 218 132 246 120 262" stroke-width="5.5"/>
+    </g>
+    <g fill="var(--accent)">
+      <circle cx="57" cy="27" r="3.4"/><circle cx="57" cy="37" r="3.4"/><circle cx="57" cy="47" r="3.4"/>
+      <circle cx="90" cy="27" r="3.4"/><circle cx="90" cy="37" r="3.4"/><circle cx="90" cy="47" r="3.4"/>
+    </g>`
+
+  const VARIAN = [
+    {
+      judul: 'Tulisan lurus',
+      desc: '"ASIX" besar dengan huruf serif di badan bawah, "STORE" kecil berspasi lebar di bawahnya. Paling mudah dibaca.',
+      teks: `
+        <text x="73" y="230" text-anchor="middle" font-family="'Playfair Display', serif" font-weight="700" font-size="30" letter-spacing="1.5" fill="var(--text)">ASIX</text>
+        <line x1="44" y1="240" x2="102" y2="240" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="73" y="254" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="10" letter-spacing="4.5" fill="var(--accent)">STORE</text>`,
+    },
+    {
+      judul: 'Tulisan melengkung',
+      desc: '"ASIX STORE" melengkung mengikuti bentuk badan bawah gitar, seperti label pada lubang suara. Lebih dekoratif, cocok untuk stempel dan stiker.',
+      teks: `
+        <defs><path id="arc-ID" d="M30 226 Q73 258 116 226"/></defs>
+        <text font-family="Inter, sans-serif" font-weight="700" font-size="12.5" letter-spacing="3" fill="var(--text)">
+          <textPath href="#arc-ID" startOffset="50%" text-anchor="middle">ASIX STORE</textPath></text>
+        <circle cx="73" cy="216" r="2.4" fill="var(--accent)"/>`,
+    },
+  ]
+
+  let uid = 0
+  const svg = (teks, h) => {
+    const id = 'a' + uid++
+    return `<svg class="mark" viewBox="0 0 150 300" ${h ? `style="height:${h}px"` : ''} aria-label="Logo Asix Store">${GITAR}${teks.replaceAll('arc-ID', id)}</svg>`
+  }
+  const main = document.getElementById('main')
+  VARIAN.forEach((v, i) => {
+    const el = document.createElement('section')
+    el.className = 'card'
+    el.innerHTML = `
+      <div class="card-head"><span class="num">VARIAN ${String.fromCharCode(65 + i)}</span><h2>${v.judul}</h2><p>${v.desc}</p></div>
+      <div class="pair"><div class="light">${svg(v.teks)}</div><div class="dark">${svg(v.teks)}</div></div>
+      <div class="bar">${svg(v.teks)}<div class="search">Cari gitar, merk, pick, capo…</div></div>
+      <div class="note">Di header (tinggi 64 px) tulisan di dalam gitar menjadi sekitar 6–8 px.</div>
+      <div class="icons">${[64, 32, 16].map((s) => svg('', s)).join('')}<span class="note" style="padding:0">Favicon: gitar tanpa tulisan · 64 · 32 · 16 px</span></div>`
+    main.appendChild(el)
+  })
+</script>
+</body>
+</html>

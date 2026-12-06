@@ -1,0 +1,8 @@
+.git
+.claude
+.idea
+.vscode
+target
+frontend
+design-preview
+*.md

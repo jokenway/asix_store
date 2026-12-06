@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contoh Desain Asix Store</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f4f3ef;color:#2c2c2a}
+header.top{max-width:1200px;margin:0 auto;padding:32px 16px 8px}
+header.top h1{margin:0 0 6px;font-size:26px;font-weight:600}
+header.top p{margin:0;color:#5f5e5a}
+section.opt{max-width:1200px;margin:28px auto;padding:0 16px}
+.label{display:flex;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.label h2{margin:0;font-size:20px;font-weight:600}
+.label span{color:#5f5e5a;font-size:14px}
+.badge{background:#e6f1fb;color:#0c447c;font-size:12px;padding:3px 10px;border-radius:999px;font-weight:500}
+.frame{border-radius:14px;overflow:hidden;border:1px solid #d3d1c7;background:#fff}
+.chrome{display:flex;gap:6px;padding:10px 12px;background:#e9e7e1;border-bottom:1px solid #d3d1c7}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#c9c6bc;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.img{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:44px}
+p{margin:0}
+
+/* A */
+.a{background:#fbf3e4;color:#412402;padding:0 0 32px}
+.a nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;border-bottom:1px solid #f0d9b0}
+.a .logo{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;color:#633806}
+.a nav .links{display:flex;gap:22px;font-size:14px;color:#854f0b}
+.a .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;padding:40px 32px;align-items:center}
+.a .hero h3{font-family:'Playfair Display',serif;font-size:42px;line-height:1.1;margin:0 0 14px;font-weight:600}
+.a .hero p{color:#854f0b;font-size:16px;line-height:1.6;margin-bottom:20px}
+.a .btn{background:#633806;color:#fbf3e4;border:0;padding:12px 22px;border-radius:999px;font-size:15px;font-weight:500}
+.a .btn2{background:transparent;color:#633806;border:1px solid #633806;padding:12px 22px;border-radius:999px;font-size:15px;margin-left:8px}
+.a .heroimg{background:#fac775;border-radius:20px;aspect-ratio:5/4;display:flex;align-items:center;justify-content:center;font-size:120px;color:#633806}
+.a .sec{padding:0 32px}
+.a .sec h4{font-family:'Playfair Display',serif;font-size:24px;margin:8px 0 16px}
+.a .card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #f0d9b0}
+.a .card .img{background:#fae3b8;color:#854f0b}
+.a .card .b{padding:12px 14px}
+.a .card .n{font-weight:500}
+.a .card .m{font-size:13px;color:#854f0b;margin:2px 0 8px}
+.a .card .h{font-weight:600;color:#633806}
+
+/* B */
+.b{background:#1c1c1b;color:#f1efe8;padding:0 0 32px}
+.b nav{display:flex;align-items:center;gap:20px;padding:18px 32px;border-bottom:1px solid #333}
+.b .logo{font-weight:600;letter-spacing:4px;font-size:20px}
+.b .logo em{color:#f0997b;font-style:normal}
+.b nav .links{display:flex;gap:20px;font-size:14px;color:#b4b2a9;flex:1}
+.b nav .ic{display:flex;gap:16px;font-size:20px;color:#d3d1c7}
+.b .hero{padding:48px 32px 36px;position:relative}
+.b .hero small{color:#f0997b;letter-spacing:2px;font-size:12px;font-weight:600}
+.b .hero h3{font-size:52px;line-height:1.02;margin:10px 0 16px;font-weight:600;max-width:640px}
+.b .hero h3 span{color:#f0997b}
+.b .hero p{color:#b4b2a9;max-width:480px;line-height:1.6;margin-bottom:22px}
+.b .btn{background:#d85a30;color:#fff;border:0;padding:13px 24px;border-radius:6px;font-weight:600;font-size:15px}
+.b .chips{display:flex;gap:8px;padding:0 32px 18px;flex-wrap:wrap}
+.b .chip{border:1px solid #444441;color:#d3d1c7;padding:7px 14px;border-radius:6px;font-size:13px}
+.b .chip.on{background:#f1efe8;color:#1c1c1b;border-color:#f1efe8}
+.b .sec{padding:0 32px}
+.b .card{background:#2c2c2a;border-radius:10px;overflow:hidden;border:1px solid #3a3a38}
+.b .card .img{background:#3a3a38;color:#f0997b}
+.b .card .b2{padding:12px 14px}
+.b .card .m{font-size:12px;color:#888780;text-transform:uppercase;letter-spacing:1px}
+.b .card .n{font-weight:500;margin:4px 0 10px}
+.b .card .row{display:flex;justify-content:space-between;align-items:center}
+.b .card .h{color:#f0997b;font-weight:600}
+.b .card .t{font-size:12px;border:1px solid #d85a30;color:#f0997b;padding:4px 10px;border-radius:4px}
+
+/* C */
+.c{background:#fff;color:#2c2c2a;padding:0 0 32px}
+.c nav{display:flex;align-items:center;gap:20px;padding:14px 28px;border-bottom:1px solid #e5e3dc}
+.c .logo{font-weight:600;font-size:22px;color:#185fa5}
+.c .search{flex:1;display:flex;align-items:center;gap:8px;background:#f4f3ef;border-radius:8px;padding:10px 14px;color:#888780;font-size:14px}
+.c nav .ic{display:flex;gap:18px;font-size:21px;color:#5f5e5a;align-items:center}
+.c nav .jual{background:#185fa5;color:#fff;border:0;padding:9px 16px;border-radius:8px;font-weight:500;font-size:14px;display:flex;gap:6px;align-items:center}
+.c .banner{margin:20px 28px;background:#e6f1fb;border-radius:12px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.c .banner h3{margin:0 0 6px;font-size:24px;color:#0c447c}
+.c .banner p{color:#185fa5}
+.c .banner i{font-size:80px;color:#378add}
+.c .body{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:0 28px}
+.c aside h5{margin:0 0 10px;font-size:13px;color:#5f5e5a;font-weight:600}
+.c aside .f{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;font-size:14px;margin-bottom:4px}
+.c aside .f.on{background:#e6f1fb;color:#0c447c;font-weight:500}
+.c .card{border:1px solid #e5e3dc;border-radius:10px;overflow:hidden}
+.c .card .img{background:#f4f3ef;color:#888780}
+.c .card .b3{padding:10px 12px}
+.c .card .n{font-size:14px}
+.c .card .h{font-weight:600;margin:4px 0}
+.c .card .k{font-size:12px;color:#888780;display:flex;gap:4px;align-items:center}
+.c .toast{margin:20px 28px 0;display:flex;gap:10px;align-items:center;border:1px solid #b5d4f4;background:#f5f9fe;padding:12px 16px;border-radius:10px;font-size:14px;color:#0c447c}
+.c .toast b{font-weight:600}
+
+@media (max-width:760px){
+  .a .hero,.c .body{grid-template-columns:1fr}
+  .a .hero h3{font-size:32px}.b .hero h3{font-size:36px}
+  .a nav .links,.b nav .links{display:none}
+  .c aside{display:none}
+  .a nav,.b nav,.a .hero,.b .hero,.a .sec,.b .sec,.b .chips{padding-left:16px;padding-right:16px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Contoh desain UI: Asix Store</h1>
+  <p>Tiga arah gaya untuk halaman beranda marketplace gitar. Data contoh, bukan dari database.</p>
+</header>
+
+<section class="opt">
+  <div class="label"><h2>A. Kayu hangat</h2><span>Butik musik, krem dan cokelat kayu, judul serif. Cocok untuk gitar akustik dan pemula.</span></div>
+  <div class="frame"><div class="chrome"><i></i><i></i><i></i></div>
+  <div class="a">
+    <nav><div class="logo">Asix Store</div><div class="links"><span>Gitar</span><span>Aksesoris</span><span>Jual gitar</span><span>Masuk</span></div><i class="ti ti-shopping-bag" style="font-size:22px;color:#633806"></i></nav>
+    <div class="hero">
+      <div><h3>Temukan suara gitarmu berikutnya</h3><p>Gitar bekas dan baru dari sesama musisi. Tawar harga langsung ke penjual, tanpa ribet.</p><button class="btn">Lihat koleksi</button><button class="btn2">Jual gitarmu</button></div>
+      <div class="heroimg"><i class="ti ti-guitar-pick"></i></div>
+    </div>
+    <div class="sec"><h4>Baru masuk</h4>
+      <div class="grid">
+        <div class="card"><div class="img"><i class="ti ti-guitar-pick"></i></div><div class="b"><p class="n">Yamaha F310</p><p class="m">Akustik · Bandung</p><p class="h">Rp1.650.000</p></div></div>
+        <div class="card"><div class="img"><i class="ti ti-guitar-pick"></i></div><div class="b"><p class="n">Fender Stratocaster</p><p class="m">Elektrik · Jakarta</p><p class="h">Rp9.200.000</p></div></div>
+        <div class="card"><div class="img"><i class="ti ti-guitar-pick"></i></div><div class="b"><p class="n">Taylor GS Mini</p><p class="m">Akustik · Surabaya</p><p class="h">Rp8.400.000</p></div></div>
+        <div class="card"><div class="img"><i class="ti ti-guitar-pick"></i></div><div class="b"><p class="n">Senar Elixir 012</p><p class="m">Aksesoris · Medan</p><p class="h">Rp210.000</p></div></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="opt">
+  <div class="label"><h2>B. Panggung gelap</h2><span>Tema gelap, aksen oranye, nuansa konser. Cocok untuk gitar elektrik dan anak band.</span></div>
+  <div class="frame"><div class="chrome"><i></i><i></i><i></i></div>
+  <div class="b">
+    <nav><div class="logo">ASI<em>X</em></div><div class="links"><span>Elektrik</span><span>Akustik</span><span>Bass</span><span>Aksesoris</span></div><div class="ic"><i class="ti ti-search"></i><i class="ti ti-bell"></i><i class="ti ti-user"></i></div></nav>
+    <div class="hero"><small>MARKETPLACE GITAR</small><h3>Turn it up. <span>Tawar sekarang.</span></h3><p>Ribuan gitar dari musisi di seluruh Indonesia. Ajukan harga, penjual yang memutuskan.</p><button class="btn">Mulai belanja</button></div>
+    <div class="chips"><span class="chip on">Semua</span><span class="chip">Gitar</span><span class="chip">Aksesoris</span><span class="chip">Di bawah Rp5 jt</span></div>
+    <div class="sec"><div class="grid">
+      <div class="card"><div class="img"><i class="ti ti-guitar-pick"></i></div><div class="b2"><p class="m">Gibson</p><p class="n">Les Paul Standard</p><div class="row"><span class="h">Rp24,5 jt</span><span class="t">Tawar</span></div></div></div>
+      <div class="card"><div class="img"><i class="ti ti-guitar-pick"></i></div><div class="b2"><p class="m">Ibanez</p><p class="n">RG550 Genesis</p><div class="row"><span class="h">Rp12 jt</span><span class="t">Tawar</span></div></div></div>
+      <div class="card"><div class="img"><i class="ti ti-guitar-pick"></i></div><div class="b2"><p class="m">Fender</p><p class="n">Jazz Bass</p><div class="row"><span class="h">Rp15,8 jt</span><span class="t">Tawar</span></div></div></div>
+      <div class="card"><div class="img"><i class="ti ti-guitar-pick"></i></div><div class="b2"><p class="m">Boss</p><p class="n">DS-1 Distortion</p><div class="row"><span class="h">Rp750 rb</span><span class="t">Tawar</span></div></div></div>
+    </div></div>
+  </div></div>
+</section>
+
+<section class="opt">
+  <div class="label"><h2>C. Marketplace bersih</h2><span class="badge">Rekomendasi</span><span>Putih, aksen biru, pencarian dan filter di depan. Paling familiar dan paling cepat dibangun.</span></div>
+  <div class="frame"><div class="chrome"><i></i><i></i><i></i></div>
+  <div class="c">
+    <nav><div class="logo">asix</div><div class="search"><i class="ti ti-search"></i>Cari gitar, merk, atau seri</div><div class="ic"><i class="ti ti-bell"></i><i class="ti ti-list-details"></i><i class="ti ti-user-circle"></i><button class="jual"><i class="ti ti-plus"></i>Jual</button></div></nav>
+    <div class="toast"><i class="ti ti-message-dollar" style="font-size:20px"></i><span>Tawaranmu <b>Rp1.300.000</b> untuk Cort AD810 sedang menunggu respons penjual.</span></div>
+    <div class="banner"><div><h3>Jual gitarmu di Asix</h3><p>Pasang iklan gratis, terima tawaran langsung dari pembeli.</p></div><i class="ti ti-guitar-pick"></i></div>
+    <div class="body">
+      <aside><h5>Kategori</h5><div class="f on"><i class="ti ti-layout-grid"></i>Semua</div><div class="f"><i class="ti ti-guitar-pick"></i>Gitar</div><div class="f"><i class="ti ti-plug"></i>Aksesoris</div>
+        <h5 style="margin-top:18px">Kota</h5><div class="f"><i class="ti ti-map-pin"></i>Jakarta</div><div class="f"><i class="ti ti-map-pin"></i>Bandung</div></aside>
+      <div class="grid">
+        <div class="card"><div class="img"><i class="ti ti-guitar-pick"></i></div><div class="b3"><p class="n">Cort AD810 Natural</p><p class="h">Rp1.400.000</p><p class="k"><i class="ti ti-map-pin"></i>Jakarta</p></div></div>
+        <div class="card"><div class="img"><i class="ti ti-guitar-pick"></i></div><div class="b3"><p class="n">Squier Telecaster</p><p class="h">Rp3.100.000</p><p class="k"><i class="ti ti-map-pin"></i>Bandung</p></div></div>
+        <div class="card"><div class="img"><i class="ti ti-guitar-pick"></i></div><div class="b3"><p class="n">Capo Kyser KG6</p><p class="h">Rp250.000</p><p class="k"><i class="ti ti-map-pin"></i>Yogyakarta</p></div></div>
+        <div class="card"><div class="img"><i class="ti ti-guitar-pick"></i></div><div class="b3"><p class="n">Yamaha Pacifica 112</p><p class="h">Rp3.900.000</p><p class="k"><i class="ti ti-map-pin"></i>Semarang</p></div></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+</body>
+</html>
