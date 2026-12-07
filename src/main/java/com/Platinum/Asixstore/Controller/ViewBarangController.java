@@ -47,11 +47,21 @@ public class ViewBarangController {
     @RequestMapping(value = "/barang/{tipeBarang}", method = RequestMethod.GET) // kategori gitar dan aksesoris
     public ResponseEntity<?> filter_barang(@PathVariable("tipeBarang") String tipeBarang) throws Exception {
         List<ViewBarang> barangFilter = viewBarangService.filter_barang(tipeBarang.toUpperCase(Locale.ROOT));
-        return new ResponseEntity<>(barangFilter, HttpStatus.ACCEPTED);
+        return katalog(barangFilter);
     }
 
     @GetMapping("/barang") //tampilkan semua barang
     public ResponseEntity<?> display_barang() {
-        return new ResponseEntity<>(viewBarangService.view_semua_barang(), HttpStatus.ACCEPTED);
+        return katalog(viewBarangService.view_semua_barang());
+    }
+
+    /**
+     * Katalog disimpan di CDN Vercel: pengunjung langsung mendapat salinan terakhir walau server sedang tidur,
+     * lalu salinannya diperbarui di belakang layar. Status harus 200, karena 202 tidak disimpan CDN.
+     */
+    private ResponseEntity<?> katalog(List<ViewBarang> barang) {
+        return ResponseEntity.ok()
+                .header("Vercel-CDN-Cache-Control", "max-age=5, stale-while-revalidate=604800, stale-if-error=604800")
+                .body(barang);
     }
 }

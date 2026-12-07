@@ -26,8 +26,14 @@ describe('request', () => {
   })
 
   it('memberi pesan "server sedang dinyalakan" saat backend tidur (502/503/504)', async () => {
-    fetch.mockReturnValueOnce(jsonRes(503, ''))
-    await expect(request('/barang')).rejects.toThrow(/dinyalakan/)
+    fetch.mockImplementation(() => jsonRes(503, ''))
+    await expect(request('/pesanan', { method: 'POST', json: {} })).rejects.toThrow(/dinyalakan/)
+    expect(fetch).toHaveBeenCalledTimes(1) // POST tidak boleh diulang otomatis
+  })
+
+  it('mengulang GET saat server baru dinyalakan', async () => {
+    fetch.mockReturnValueOnce(jsonRes(500, 'A server error has occurred FUNCTION_INVOCATION_FAILED')).mockReturnValueOnce(jsonRes(200, [1]))
+    expect((await request('/barang')).data).toEqual([1])
   })
 
   it('memberi pesan jelas saat server tidak bisa dihubungi', async () => {

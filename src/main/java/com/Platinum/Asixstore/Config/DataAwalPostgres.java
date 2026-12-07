@@ -1,15 +1,23 @@
 package com.Platinum.Asixstore.Config;
 
-import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.init.ScriptUtils;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionException;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.util.StreamUtils;
+import org.springframework.web.filter.OncePerRequestFilter;
 
+import javax.servlet.FilterChain;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
@@ -22,36 +30,58 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Mengisi database PostgreSQL yang masih kosong dengan data contoh yang sama seperti H2 (perintah INSERT di h2-init.sql).
+ * Menyiapkan database saat request pertama, bukan saat aplikasi menyala: database Neon yang tidur bisa lama bangun,
+ * dan Vercel menghentikan server yang belum membuka port dalam 25 detik.
+ * Membuat tabel, kunci login, lalu mengisi database PostgreSQL yang masih kosong dengan data contoh yang sama seperti H2 (perintah INSERT di h2-init.sql).
  * Aman dijalankan beberapa server sekaligus, dan tidak melakukan apa pun bila database sudah berisi.
  */
 @Component
+@Order(Ordered.HIGHEST_PRECEDENCE)
 @Profile("postgres")
-public class DataAwalPostgres implements CommandLineRunner {
+public class DataAwalPostgres extends OncePerRequestFilter {
     private static final Pattern FOTO = Pattern.compile("FILE_READ\\('classpath:([^']+)'\\)");
 
     private final JdbcTemplate jdbc;
     private final TransactionTemplate tx;
+    private volatile boolean siap;
 
     public DataAwalPostgres(JdbcTemplate jdbc, PlatformTransactionManager tm) {
         this.jdbc = jdbc;
         this.tx = new TransactionTemplate(tm);
-        // Kunci development ada di kode publik, jadi tidak boleh dipakai di sini. Semua server memakai kunci yang sama dari database.
-        if (!JwtConfig.adaDiEnv()) {
-            byte[] acak = new byte[48];
-            new SecureRandom().nextBytes(acak);
-            jdbc.update("INSERT INTO kunci_jwt (id, nilai) VALUES (1, ?) ON CONFLICT DO NOTHING", Base64.getEncoder().encodeToString(acak));
-            JwtConfig.pakai(jdbc.queryForObject("SELECT nilai FROM kunci_jwt WHERE id = 1", String.class));
-        }
     }
 
     @Override
-    public void run(String... args) {
-        if (sudahTerisi()) return;
-        tx.executeWithoutResult(s -> {
-            jdbc.execute("SELECT pg_advisory_xact_lock(727274)");
-            if (!sudahTerisi()) isi();
-        });
+    protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain) throws ServletException, IOException {
+        try {
+            siapkan();
+        } catch (DataAccessException | TransactionException e) {
+            logger.error("Database belum siap", e);
+            res.sendError(HttpServletResponse.SC_SERVICE_UNAVAILABLE);
+            return;
+        }
+        chain.doFilter(req, res);
+    }
+
+    private void siapkan() {
+        if (siap) return;
+        synchronized (this) {
+            if (siap) return;
+            jdbc.execute(new String(baca("schema-postgres.sql"), StandardCharsets.UTF_8));
+            // Kunci development ada di kode publik, jadi tidak boleh dipakai di sini. Semua server memakai kunci yang sama dari database.
+            if (!JwtConfig.adaDiEnv()) {
+                byte[] acak = new byte[48];
+                new SecureRandom().nextBytes(acak);
+                jdbc.update("INSERT INTO kunci_jwt (id, nilai) VALUES (1, ?) ON CONFLICT DO NOTHING", Base64.getEncoder().encodeToString(acak));
+                JwtConfig.pakai(jdbc.queryForObject("SELECT nilai FROM kunci_jwt WHERE id = 1", String.class));
+            }
+            if (!sudahTerisi()) {
+                tx.executeWithoutResult(s -> {
+                    jdbc.execute("SELECT pg_advisory_xact_lock(727274)");
+                    if (!sudahTerisi()) isi();
+                });
+            }
+            siap = true;
+        }
     }
 
     private boolean sudahTerisi() {

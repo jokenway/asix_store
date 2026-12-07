@@ -19,7 +19,8 @@ Frontend memanggil `/api/...`, lalu Vercel meneruskannya ke backend.
 
 ## Batasan
 
-- Backend tidur setelah sekitar 5 menit tanpa pengunjung; akses pertama setelahnya butuh ±10 detik.
+- Backend tidur setelah sekitar 5 menit tanpa pengunjung; akses pertama setelahnya butuh ±10 detik atau lebih.
+  Katalog tetap cepat karena disimpan di CDN, tetapi perubahan barang baru tampak setelah dimuat ulang.
 - Ukuran satu kali unggah dibatasi Vercel sekitar 4,5 MB.
 - Pembayaran hanya simulasi. Untuk kartu, pakai nomor uji `4111 1111 1111 1111`.
 

@@ -57,6 +57,11 @@ async function parse(res) {
   }
 }
 
+// Server di hosting gratis tidur saat sepi; selama dinyalakan, Vercel bisa membalas error.
+const PESAN_TIDUR = 'Server sedang dinyalakan. Tunggu sebentar lalu muat ulang halaman.'
+const serverTidur = (res, data) =>
+  [502, 503, 504].includes(res.status) || (res.status === 500 && typeof data === 'string' && data.includes('FUNCTION_INVOCATION'))
+
 let refreshing = null
 
 export async function refreshAccessToken() {
@@ -68,6 +73,7 @@ export async function refreshAccessToken() {
     })
       .then(async (res) => {
         const data = await parse(res)
+        if (serverTidur(res, data)) throw new ApiError(PESAN_TIDUR, res.status) // jangan logout hanya karena server tidur
         if (!res.ok || !data?.access_token) {
           setTokens(null)
           throw new ApiError('Sesi kamu sudah berakhir. Masuk lagi.', 401)
@@ -89,7 +95,7 @@ export async function refreshAccessToken() {
  * `form` dikirim sebagai x-www-form-urlencoded, `multipart` sebagai FormData,
  * `json` sebagai JSON. Backend memakai @ModelAttribute, jadi kebanyakan pakai form.
  */
-export async function request(path, { method = 'GET', auth = false, form, multipart, json, retry = true } = {}) {
+export async function request(path, { method = 'GET', auth = false, form, multipart, json, retry = true, ulang = 2 } = {}) {
   const headers = {}
   let body
   if (json !== undefined) {
@@ -119,9 +125,13 @@ export async function request(path, { method = 'GET', auth = false, form, multip
     await refreshAccessToken()
     return request(path, { method, auth, form, multipart, json, retry: false })
   }
-  if ([502, 503, 504].includes(res.status)) {
-    // Backend di hosting gratis "tidur" saat sepi dan butuh ±1 menit untuk bangun.
-    throw new ApiError('Server sedang dinyalakan. Tunggu sekitar satu menit lalu muat ulang halaman.', res.status)
+  if (serverTidur(res, data)) {
+    // Hanya GET yang diulang otomatis, supaya pesanan atau tawaran tidak terkirim dua kali.
+    if (method === 'GET' && ulang > 0) {
+      await new Promise((r) => setTimeout(r, 1000))
+      return request(path, { auth, retry, ulang: ulang - 1 })
+    }
+    throw new ApiError(PESAN_TIDUR, res.status)
   }
   if (!res.ok) {
     const msg =

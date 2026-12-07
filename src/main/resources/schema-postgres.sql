@@ -1,5 +1,5 @@
 -- Membuat semua tabel dan view sekali saja, saat database masih kosong.
--- Dijalankan sebagai satu perintah (lihat spring.sql.init.separator) dan dikunci agar aman bila beberapa server menyala bersamaan.
+-- Dijalankan sebagai satu perintah (oleh DataAwalPostgres) dan dikunci agar aman bila beberapa server menyala bersamaan.
 -- Perubahan skema setelah database terisi harus dijalankan manual di database.
 DO $$
 DECLARE
