@@ -4,7 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://asix-store-api.onrender.com/:path*" },
+    { "source": "/api/:path*", "destination": "https://asix-store-api.vercel.app/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
