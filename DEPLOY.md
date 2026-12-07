@@ -14,6 +14,15 @@ atau "tidur". Untuk portofolio ini justru praktis: demo selalu kembali bersih.
 
 ---
 
+## Mode demo (sedang aktif)
+
+Frontend di Vercel saat ini berjalan **tanpa backend**: data contoh dan aturan jual-beli ditiru di
+browser pengunjung (`frontend/src/lib/demo.js`). Setelah backend di Render online, ubah
+`VITE_DEMO=true` menjadi `false` di `frontend/.env.production`, lalu commit dan push.
+`npm run dev` tidak terpengaruh dan tetap memakai backend lokal.
+
+---
+
 ## 0. Persiapan
 
 1. Commit dan push semua perubahan ke GitHub (`jokenway/asix_store`).

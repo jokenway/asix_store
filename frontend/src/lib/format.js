@@ -12,6 +12,7 @@ export function formatTanggal(value) {
 // Backend mengirim gambar sebagai byte[] → base64 string. Tebak tipe dari beberapa byte pertama.
 export function imageSrc(b64) {
   if (!b64 || typeof b64 !== 'string') return null
+  if (b64.startsWith('/demo/')) return b64 // foto contoh mode demo
   let mime = 'image/jpeg'
   if (b64.startsWith('PHN2') || b64.startsWith('PD94')) mime = 'image/svg+xml'
   else if (b64.startsWith('iVBOR')) mime = 'image/png'

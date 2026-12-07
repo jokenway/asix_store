@@ -388,6 +388,7 @@ body { background: #f6efe2; }
 
 /* Header */
 .hdr { position: sticky; top: 0; z-index: 30; }
+.demo-bar { background: var(--sand); color: var(--ink); text-align: center; font-size: 13px; padding: 7px 16px; }
 .hdr-top { background: var(--wood-dark); color: var(--cream); }
 .hdr-inner { display: flex; align-items: center; gap: 14px; height: 76px; }
 .hdr-logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-weight: 700; font-size: 26px; color: var(--cream); flex-shrink: 0; }

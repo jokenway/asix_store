@@ -5,6 +5,15 @@
 const BASE = import.meta.env.VITE_API_BASE || '/api'
 const KEY = 'asix.tokens'
 
+// Mode demo: tanpa backend, data contoh disimpan di browser (lihat demo.js dan .env.production).
+export const DEMO = import.meta.env.VITE_DEMO === 'true'
+
+const http = async (path, init) => {
+  if (!DEMO) return fetch(`${BASE}${path}`, init)
+  const { demoFetch } = await import('./demo')
+  return demoFetch(path, init)
+}
+
 export function getTokens() {
   try {
     return JSON.parse(localStorage.getItem(KEY)) || null
@@ -54,7 +63,7 @@ export async function refreshAccessToken() {
   const tokens = getTokens()
   if (!tokens?.refresh_token) throw new ApiError('Sesi kamu sudah berakhir. Masuk lagi.', 401)
   if (!refreshing) {
-    refreshing = fetch(`${BASE}/refresh-token`, {
+    refreshing = http('/refresh-token', {
       headers: { Authorization: `Bearer ${tokens.refresh_token}` },
     })
       .then(async (res) => {
@@ -99,7 +108,7 @@ export async function request(path, { method = 'GET', auth = false, form, multip
 
   let res
   try {
-    res = await fetch(`${BASE}${path}`, { method, headers, body })
+    res = await http(path, { method, headers, body })
   } catch {
     throw new ApiError('Tidak bisa terhubung ke server. Pastikan backend sudah berjalan.', 0)
   }

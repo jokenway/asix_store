@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Logo from '../components/Logo'
 import { Spinner, useToast } from '../components/ui'
-import { api } from '../lib/api'
+import { DEMO, api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -70,6 +70,11 @@ export function Login() {
             Belum punya akun? <Link to="/daftar" style={{ color: 'var(--wood-dark)', fontWeight: 600 }}>Daftar gratis</Link>
           </p>
           {errors.form && <div className="notice err" style={{ marginBottom: 16 }}>{errors.form}</div>}
+          {DEMO && (
+            <div className="notice" style={{ marginBottom: 16, display: 'block' }}>
+              Akun demo: <b>pembeli@asix.test</b> atau <b>penjual@asix.test</b>, password <b>asix123</b>.
+            </div>
+          )}
           <Field id="email" label="Email" type="email" autoComplete="email" placeholder="nama@email.com" value={form.email} onChange={set('email')} error={errors.email} />
           <Field id="password" label="Password" type="password" autoComplete="current-password" value={form.password} onChange={set('password')} error={errors.password} />
           <button className="btn btn-primary btn-block" disabled={busy} style={{ marginTop: 8 }}>
@@ -123,6 +128,7 @@ export function Register() {
             Sudah punya akun? <Link to="/masuk" style={{ color: 'var(--wood-dark)', fontWeight: 600 }}>Masuk</Link>
           </p>
           {errors.form && <div className="notice err" style={{ marginBottom: 16 }}>{errors.form}</div>}
+          {DEMO && <div className="notice" style={{ marginBottom: 16 }}>Mode demo: akun hanya tersimpan di browser ini. Jangan pakai password asli.</div>}
           <Field id="nama" label="Nama lengkap" autoComplete="name" placeholder="Andi Pratama" value={form.nama} onChange={set('nama')} error={errors.nama} />
           <Field id="email" label="Email" type="email" autoComplete="email" placeholder="nama@email.com" value={form.email} onChange={set('email')} error={errors.email} />
           <Field id="password" label="Password" type="password" autoComplete="new-password" placeholder="Minimal 6 karakter" value={form.password} onChange={set('password')} error={errors.password} />

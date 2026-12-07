@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from
 import Icon from './Icon'
 import Logo from './Logo'
 import { Avatar } from './ui'
+import { DEMO } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { useShop } from '../lib/shop'
 import { formatRupiah } from '../lib/format'
@@ -143,6 +144,9 @@ export default function Layout() {
 
   return (
     <div className="page">
+      {DEMO && (
+        <div className="demo-bar">Mode demo: barang dan akun hanya contoh, dan data tersimpan di browser ini saja.</div>
+      )}
       <header className="hdr">
         <div className="hdr-top">
           <div className="container hdr-inner">
