@@ -26,7 +26,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
  * Barang 1–3, 7–9, 13 milik Budi; 4–6, 10–12, 14 milik Rina.
  */
 // Nama database acak: tiap kelas test dapat H2 baru (nama tetap + DB_CLOSE_DELAY=-1 membuat data contoh terisi dua kali).
-@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:test-${random.uuid};DB_CLOSE_DELAY=-1")
+@SpringBootTest(properties = "spring.datasource.url=${TEST_DB_URL:jdbc:h2:mem:test-${random.uuid};DB_CLOSE_DELAY=-1}")
 @AutoConfigureMockMvc
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 public abstract class ApiTestBase {
