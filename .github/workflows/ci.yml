@@ -35,7 +35,7 @@ jobs:
       PGUSER: postgres
       PGPASSWORD: ci
       PGDATABASE: postgres
-      JWT_SECRET: hanya-untuk-ci-bukan-rahasia
+      PENJUAL_CONTOH_TERBUKA: 'true'
       SPRING_JPA_HIBERNATE_DDL_AUTO: validate
     steps:
       - uses: actions/checkout@v4

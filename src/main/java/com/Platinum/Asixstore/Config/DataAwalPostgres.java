@@ -14,7 +14,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
+import java.security.SecureRandom;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -32,13 +34,15 @@ public class DataAwalPostgres implements CommandLineRunner {
     private final TransactionTemplate tx;
 
     public DataAwalPostgres(JdbcTemplate jdbc, PlatformTransactionManager tm) {
-        String secret = System.getenv("JWT_SECRET");
-        if (secret == null || secret.trim().length() < 16) {
-            // Kunci development ada di kode publik; memakainya di sini membuat siapa pun bisa memalsukan login.
-            throw new IllegalStateException("JWT_SECRET wajib diisi (minimal 16 karakter) saat memakai PostgreSQL.");
-        }
         this.jdbc = jdbc;
         this.tx = new TransactionTemplate(tm);
+        // Kunci development ada di kode publik, jadi tidak boleh dipakai di sini. Semua server memakai kunci yang sama dari database.
+        if (!JwtConfig.adaDiEnv()) {
+            byte[] acak = new byte[48];
+            new SecureRandom().nextBytes(acak);
+            jdbc.update("INSERT INTO kunci_jwt (id, nilai) VALUES (1, ?) ON CONFLICT DO NOTHING", Base64.getEncoder().encodeToString(acak));
+            JwtConfig.pakai(jdbc.queryForObject("SELECT nilai FROM kunci_jwt WHERE id = 1", String.class));
+        }
     }
 
     @Override
@@ -69,6 +73,10 @@ public class DataAwalPostgres implements CommandLineRunner {
         }
         // Nomor telepon contoh bisa saja milik orang sungguhan; jangan tampilkan tombol WhatsApp ke nomor itu.
         jdbc.update("UPDATE user_tabel SET no_telepon = 0");
+        // Password akun contoh tertulis di kode publik. Kunci akun penjual supaya barang contoh tidak bisa diubah sembarang orang.
+        if (!"true".equals(System.getenv("PENJUAL_CONTOH_TERBUKA"))) {
+            jdbc.update("UPDATE user_tabel SET password = 'terkunci' WHERE email IN ('penjual@asix.test', 'rina@asix.test')");
+        }
     }
 
     private static byte[] baca(String path) {
