@@ -35,6 +35,8 @@ public class BarangService {
     KeranjangItemRepo keranjangItemRepo;
     @Autowired
     PenawaranRepo penawaranRepo;
+    @Autowired
+    UlasanRepo ulasanRepo;
 
     @Autowired
     ViewBarangRepo viewBarangRepo;
@@ -111,6 +113,7 @@ public class BarangService {
             wishlistRepo.deleteByBarangBarangId(barangId);
             keranjangItemRepo.deleteByBarangBarangId(barangId);
             penawaranRepo.deleteByBarangBarangId(barangId);
+            ulasanRepo.deleteByBarangId(barangId);
             statusMasterRepo.deleteNative(barangId);
             barangRepo.deleteById(barangId);
             return true;

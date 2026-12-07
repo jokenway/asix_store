@@ -190,8 +190,20 @@ export const api = {
   pesananSaya: () => request('/pesanan', { auth: true }),
   pesanan: (id) => request(`/pesanan/${id}`, { auth: true }),
   bayarPesanan: (id) => request(`/pesanan/${id}/bayar`, { method: 'PUT', auth: true }),
-  batalPesanan: (id) => request(`/pesanan/${id}/batal`, { method: 'PUT', auth: true }),
+  batalPesanan: (id, alasan) =>
+    request(`/pesanan/${id}/batal`, { method: 'PUT', auth: true, json: { alasan: alasan || null } }),
+  // Langkah penjual
+  konfirmasiPesanan: (id) => request(`/pesanan/${id}/konfirmasi`, { method: 'PUT', auth: true }),
+  siapkanPesanan: (id) => request(`/pesanan/${id}/siap`, { method: 'PUT', auth: true }),
+  kirimPesanan: (id, kurir, resi) =>
+    request(`/pesanan/${id}/kirim`, { method: 'PUT', auth: true, json: { kurir, resi } }),
+  // Pembeli menutup pesanan
+  terimaPesanan: (id) => request(`/pesanan/${id}/terima`, { method: 'PUT', auth: true }),
   penjualan: () => request('/penjualan', { auth: true }),
+
+  ulasanBarang: (barangId) => request(`/ulasan/barang/${barangId}`),
+  tulisUlasan: (pesananItemId, bintang, komentar) =>
+    request(`/ulasan/${pesananItemId}`, { method: 'POST', auth: true, json: { bintang, komentar } }),
 
   wishlist: () => request('/wishlist', { auth: true }),
   wishlistIds: () => request('/wishlist/ids', { auth: true }),

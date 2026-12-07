@@ -74,6 +74,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
         // Foto tambahan barang boleh dilihat tanpa login (upload/hapus tetap butuh login).
         http.authorizeRequests().antMatchers(HttpMethod.GET, "/foto-barang/{barangId}").permitAll();
+        // Ulasan barang boleh dibaca siapa saja; menulisnya tetap butuh login.
+        http.authorizeRequests().antMatchers(HttpMethod.GET, "/ulasan/barang/{barangId}").permitAll();
         http.authorizeRequests().antMatchers("/login/**").permitAll();
 
         http.authorizeRequests().antMatchers("/seller", "/barang/{userId}/daftar").hasAnyAuthority("SELLER")

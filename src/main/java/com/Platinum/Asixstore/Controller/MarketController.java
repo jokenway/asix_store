@@ -29,6 +29,8 @@ public class MarketController {
     @Autowired
     PemberitahuanService pemberitahuanService;
     @Autowired
+    UlasanService ulasanService;
+    @Autowired
     FotoBarangService fotoBarangService;
 
     // ---------- Penawaran ----------
@@ -106,8 +108,45 @@ public class MarketController {
     }
 
     @PutMapping("/pesanan/{id}/batal")
-    public Map<String, Object> batal(@PathVariable int id) {
-        return pesananService.batal(id);
+    public Map<String, Object> batal(@PathVariable int id,
+                                     @RequestBody(required = false) MarketRequest.Batal req) {
+        return pesananService.batal(id, req);
+    }
+
+    // Langkah penjual: konfirmasi pesanan, barang disiapkan, lalu dikirim.
+    @PutMapping("/pesanan/{id}/konfirmasi")
+    public Map<String, Object> konfirmasiPesanan(@PathVariable int id) {
+        return pesananService.konfirmasi(id);
+    }
+
+    @PutMapping("/pesanan/{id}/siap")
+    public Map<String, Object> siapkanPesanan(@PathVariable int id) {
+        return pesananService.siapkan(id);
+    }
+
+    @PutMapping("/pesanan/{id}/kirim")
+    public Map<String, Object> kirimPesanan(@PathVariable int id,
+                                            @RequestBody(required = false) MarketRequest.Kirim req) {
+        return pesananService.kirim(id, req);
+    }
+
+    // Pembeli menutup pesanan setelah barangnya sampai.
+    @PutMapping("/pesanan/{id}/terima")
+    public Map<String, Object> terimaPesanan(@PathVariable int id) {
+        return pesananService.terima(id);
+    }
+
+    // ---------- Ulasan ----------
+    /** Terbuka tanpa login: calon pembeli perlu melihat ulasan sebelum membeli. */
+    @GetMapping("/ulasan/barang/{barangId}")
+    public Map<String, Object> ulasanBarang(@PathVariable int barangId) {
+        return ulasanService.barang(barangId);
+    }
+
+    @PostMapping("/ulasan/{pesananItemId}")
+    public Map<String, Object> tulisUlasan(@PathVariable int pesananItemId,
+                                           @RequestBody(required = false) MarketRequest.Ulas req) {
+        return ulasanService.tulis(pesananItemId, req);
     }
 
     @GetMapping("/penjualan")

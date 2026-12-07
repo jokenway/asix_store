@@ -112,6 +112,9 @@ public final class MarketMapper {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("pesananId", p.getPesananId());
         m.put("kode", String.format("ASX-%06d", p.getPesananId()));
+        m.put("grup", p.getGrup());
+        m.put("sellerId", p.getSellerId());
+        m.put("namaSeller", p.getNamaSeller());
         m.put("status", p.getStatus());
         m.put("metodeBayar", p.getMetodeBayar());
         m.put("bank", p.getBank());
@@ -123,6 +126,13 @@ public final class MarketMapper {
         m.put("createdAt", p.getCreatedAt());
         m.put("batasBayar", p.getBatasBayar());
         m.put("dibayarAt", p.getDibayarAt());
+        m.put("kurir", p.getKurir());
+        m.put("resi", p.getResi());
+        m.put("alasanBatal", p.getAlasanBatal());
+        m.put("dikonfirmasiAt", p.getDikonfirmasiAt());
+        m.put("disiapkanAt", p.getDisiapkanAt());
+        m.put("dikirimAt", p.getDikirimAt());
+        m.put("selesaiAt", p.getSelesaiAt());
         m.put("buyer", user(p.getBuyer()));
         m.put("jumlahBarang", p.getItems().stream().mapToInt(PesananItem::getJumlah).sum());
         if (denganItem) {
@@ -130,6 +140,18 @@ public final class MarketMapper {
         } else if (!p.getItems().isEmpty()) {
             m.put("itemPertama", pesananItem(p.getItems().get(0)));
         }
+        return m;
+    }
+
+    public static Map<String, Object> ulasan(Ulasan u) {
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("ulasanId", u.getUlasanId());
+        m.put("pesananItemId", u.getPesananItemId());
+        m.put("barangId", u.getBarangId());
+        m.put("bintang", u.getBintang());
+        m.put("komentar", u.getKomentar());
+        m.put("createdAt", u.getCreatedAt());
+        m.put("namaBuyer", u.getBuyer() == null ? null : u.getBuyer().getNama());
         return m;
     }
 

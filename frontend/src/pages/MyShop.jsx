@@ -5,7 +5,7 @@ import { Avatar, BarangImage, Empty, Modal, Price, Spinner, StatusBadge, useToas
 import { api, STATUS } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { useShop } from '../lib/shop'
-import { METODE_BAYAR, STATUS_PESANAN, formatRupiah, formatTanggal, tipeLabel } from '../lib/format'
+import { KURIR, METODE_BAYAR, STATUS_PESANAN, formatRupiah, formatTanggal, tipeLabel } from '../lib/format'
 import { OfferFlow, OfferStatus } from './Offers'
 
 const TABS = [
@@ -41,6 +41,75 @@ function Confirm({ state, onClose }) {
           {busy ? <Spinner /> : state.cta}
         </button>
       </div>
+    </Modal>
+  )
+}
+
+/** Penjual mengisi jasa kirim dan nomor resi saat menandai pesanan sudah dikirim. */
+function KirimModal({ pesanan, onClose, onDone }) {
+  const [kurir, setKurir] = useState(KURIR[0])
+  const [resi, setResi] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const toast = useToast()
+  useEffect(() => {
+    if (pesanan) {
+      setKurir(KURIR[0])
+      setResi('')
+      setError('')
+    }
+  }, [pesanan])
+  if (!pesanan) return null
+  const antarSendiri = kurir === 'DIANTAR SENDIRI'
+
+  async function kirim(e) {
+    e.preventDefault()
+    setBusy(true)
+    setError('')
+    try {
+      await api.kirimPesanan(pesanan.pesananId, kurir, resi.trim())
+      toast('Pesanan ditandai sudah dikirim')
+      onDone()
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <Modal open onClose={onClose} label="Tandai pesanan dikirim">
+      <h2>Kirim pesanan {pesanan.kode}</h2>
+      <p className="muted" style={{ margin: '8px 0 18px' }}>
+        Pembeli akan melihat jasa kirim dan nomor resinya di halaman pesanan.
+      </p>
+      <form className="stack gap-12" onSubmit={kirim}>
+        <div className="stack gap-4">
+          <label htmlFor="kurir">Jasa kirim</label>
+          <select id="kurir" value={kurir} onChange={(e) => setKurir(e.target.value)}>
+            {KURIR.map((k) => (
+              <option key={k} value={k}>{k === 'DIANTAR SENDIRI' ? 'Diantar sendiri' : k}</option>
+            ))}
+          </select>
+        </div>
+        <div className="stack gap-4">
+          <label htmlFor="resi">Nomor resi{antarSendiri ? ' (opsional)' : ''}</label>
+          <input
+            id="resi"
+            value={resi}
+            maxLength={50}
+            onChange={(e) => setResi(e.target.value)}
+            placeholder={antarSendiri ? 'Boleh dikosongkan' : 'Misalnya JP1234567890'}
+          />
+        </div>
+        {error && <p className="small error-text">{error}</p>}
+        <div className="row gap-8">
+          <button type="button" className="btn btn-ghost" onClick={onClose}>Batal</button>
+          <button className="btn btn-primary" style={{ flex: 1 }} disabled={busy}>
+            {busy ? <Spinner /> : 'Tandai dikirim'}
+          </button>
+        </div>
+      </form>
     </Modal>
   )
 }
@@ -123,6 +192,7 @@ export default function MyShop() {
   const [data, setData] = useState(null)
   const [error, setError] = useState('')
   const [confirm, setConfirm] = useState(null)
+  const [kirim, setKirim] = useState(null)
   const [balas, setBalas] = useState(null)
   const [showRiwayat, setShowRiwayat] = useState(false)
 
@@ -165,18 +235,11 @@ export default function MyShop() {
   const tawaranAktif = data ? data.tawaran.filter((t) => AKTIF.includes(t.status)) : []
   const tawaranRiwayat = data ? data.tawaran.filter((t) => !AKTIF.includes(t.status)) : []
   const aktif = data ? data.barang.filter((b) => b.statusId !== STATUS.TERJUAL && (b.stok ?? 1) > 0).length : 0
-  const pendapatan = data ? data.penjualan.filter((p) => p.status === 'DIBAYAR').reduce((s, p) => s + p.subtotal, 0) : 0
-
-  // Kelompokkan item penjualan per pesanan.
-  const pesanan = data
-    ? Object.values(
-        data.penjualan.reduce((acc, it) => {
-          acc[it.pesananId] = acc[it.pesananId] || { ...it, items: [] }
-          acc[it.pesananId].items.push(it)
-          return acc
-        }, {}),
-      ).sort((a, b) => b.pesananId - a.pesananId)
-    : []
+  // Backend sudah memecah pesanan per penjual, jadi daftarnya tinggal dipakai.
+  const pesanan = data ? data.penjualan : []
+  const BERJALAN = ['DIBAYAR', 'DIKONFIRMASI', 'DISIAPKAN', 'DIKIRIM', 'SELESAI']
+  const pendapatan = pesanan.filter((p) => BERJALAN.includes(p.status)).reduce((s, p) => s + p.total, 0)
+  const perluDiproses = pesanan.filter((p) => ['DIBAYAR', 'BAYAR_DI_TEMPAT'].includes(p.status)).length
 
   const renderTawaran = (t) => (
     <div className={`item ${t.status === 'MENUNGGU_PENJUAL' ? 'offer' : ''}`} key={t.penawaranId}>
@@ -249,6 +312,7 @@ export default function MyShop() {
       <div className="stat-cards">
         <div className="stat"><span>Barang aktif</span><b>{data ? aktif : '–'}</b></div>
         <div className="stat"><span>Tawaran perlu dijawab</span><b>{data ? perluJawab.length : '–'}</b></div>
+        <div className="stat"><span>Pesanan perlu dikonfirmasi</span><b>{data ? perluDiproses : '–'}</b></div>
         <div className="stat"><span>Pendapatan (dibayar)</span><b style={{ fontSize: 'clamp(16px, 3vw, 28px)' }}>{data ? formatRupiah(pendapatan) : '–'}</b></div>
       </div>
 
@@ -316,22 +380,85 @@ export default function MyShop() {
         <div className="list">
           {pesanan.map((p) => {
             const [label, cls] = STATUS_PESANAN[p.status] || [p.status, 'dim']
-            const subtotal = p.items.reduce((s, i) => s + i.subtotal, 0)
+            // Satu tombol saja per pesanan: langkah berikutnya yang harus dikerjakan penjual.
+            const lanjut = {
+              DIBAYAR: ['Konfirmasi pesanan', 'check', () => api.konfirmasiPesanan(p.pesananId), 'Pesanan dikonfirmasi'],
+              BAYAR_DI_TEMPAT: ['Konfirmasi pesanan', 'check', () => api.konfirmasiPesanan(p.pesananId), 'Pesanan dikonfirmasi'],
+              DIKONFIRMASI: ['Barang sudah disiapkan', 'box', () => api.siapkanPesanan(p.pesananId), 'Barang ditandai siap'],
+              DISIAPKAN: ['Kirim barang', 'truck', null, null],
+            }[p.status]
+            const bisaTolak = ['DIBAYAR', 'BAYAR_DI_TEMPAT', 'DIKONFIRMASI', 'DISIAPKAN'].includes(p.status)
             return (
-              <Link to={`/pesanan/${p.pesananId}`} className="item" key={p.pesananId}>
-                <div className="item-img"><BarangImage src={p.items[0].img} alt="" /></div>
-                <div className="stack gap-4">
-                  <span className="item-title">{p.items.map((i) => `${i.jumlah}× ${i.namaBarang}`).join(', ')}</span>
-                  <span className="small muted">{p.kode} · {p.buyer.nama} · {formatTanggal(p.createdAt)} · {METODE_BAYAR[p.metodeBayar]}</span>
-                  <span style={{ fontWeight: 600, color: 'var(--wood-dark)' }}>{formatRupiah(subtotal)}</span>
+              <div className={`item${lanjut ? ' offer' : ''}`} key={p.pesananId}>
+                <Link to={`/pesanan/${p.pesananId}`} className="item-img">
+                  <BarangImage src={p.items[0]?.img} alt="" />
+                </Link>
+                <div className="stack gap-4" style={{ minWidth: 0 }}>
+                  <Link to={`/pesanan/${p.pesananId}`} className="item-title">
+                    {p.items.map((i) => `${i.jumlah}× ${i.namaBarang}`).join(', ')}
+                  </Link>
+                  <span className="small muted">
+                    {p.kode} · {p.buyer.nama} · {formatTanggal(p.createdAt)} · {METODE_BAYAR[p.metodeBayar]}
+                  </span>
+                  <div className="row gap-8 wrap">
+                    <span style={{ fontWeight: 600, color: 'var(--wood-dark)' }}>{formatRupiah(p.total)}</span>
+                    <span className={`badge ${cls}`}>{label}</span>
+                  </div>
+                  {p.status === 'DIKIRIM' && (
+                    <span className="small muted">
+                      {p.kurir}
+                      {p.resi ? ` · resi ${p.resi}` : ''} · menunggu pembeli mengonfirmasi
+                    </span>
+                  )}
                 </div>
-                <span className={`badge ${cls}`}>{label}</span>
-              </Link>
+                <div className="item-actions">
+                  {lanjut && (
+                    <button
+                      className="btn btn-primary btn-sm"
+                      onClick={
+                        lanjut[2]
+                          ? act(lanjut[2], lanjut[3])
+                          : () => setKirim(p)
+                      }
+                    >
+                      <Icon name={lanjut[1]} size={16} /> {lanjut[0]}
+                    </button>
+                  )}
+                  {bisaTolak && (
+                    <button
+                      className="btn btn-danger btn-sm"
+                      onClick={() =>
+                        setConfirm({
+                          title: 'Batalkan pesanan?',
+                          text: `Pesanan ${p.kode} dari ${p.buyer.nama} akan dibatalkan dan stok barangnya dikembalikan. Pembeli akan diberi tahu.`,
+                          cta: 'Ya, batalkan',
+                          danger: true,
+                          run: act(() => api.batalPesanan(p.pesananId, 'Dibatalkan penjual'), 'Pesanan dibatalkan'),
+                        })
+                      }
+                    >
+                      <Icon name="x" size={16} /> Batalkan
+                    </button>
+                  )}
+                  <Link to={`/pesanan/${p.pesananId}`} className="btn btn-outline btn-sm">
+                    Rincian
+                  </Link>
+                </div>
+              </div>
             )
           })}
         </div>
       )}
       <Confirm state={confirm} onClose={() => setConfirm(null)} />
+      <KirimModal
+        pesanan={kirim}
+        onClose={() => setKirim(null)}
+        onDone={() => {
+          setKirim(null)
+          load()
+          refresh()
+        }}
+      />
       <BalasModal
         offer={balas}
         onClose={() => setBalas(null)}
