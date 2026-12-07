@@ -2,6 +2,8 @@
 -- Dijalankan sebagai satu perintah (lihat spring.sql.init.separator) dan dikunci agar aman bila beberapa server menyala bersamaan.
 -- Perubahan skema setelah database terisi harus dijalankan manual di database.
 DO $$
+DECLARE
+    t record;
 BEGIN
 PERFORM pg_advisory_xact_lock(727273);
 IF to_regclass('user_tabel') IS NOT NULL THEN
@@ -168,7 +170,7 @@ CREATE TABLE transaksi_tabel (
 );
 CREATE INDEX ON transaksi_tabel (barang_id);
 
-CREATE VIEW view_barang AS
+CREATE VIEW view_barang WITH (security_invoker = true) AS
 SELECT b.barang_id, b.barang_img, b.nama_barang, b.deskripsi,
        s.status_id, s.status_barang, b.tipe_barang, b.harga_barang,
        u.no_telepon, u.user_id, u.email AS email_seller, u.nama AS nama_seller,
@@ -180,7 +182,7 @@ JOIN status_master sm ON sm.barang_id = b.barang_id
 JOIN status_tabel s ON s.status_id = sm.status_id
 ORDER BY b.barang_id;
 
-CREATE VIEW view_notifikasi AS
+CREATE VIEW view_notifikasi WITH (security_invoker = true) AS
 SELECT b.barang_id, n.user_id_buyer, b.user_id AS user_id_seller, b.nama_barang,
        s.status_barang, b.harga_barang, b.harga_tawar, b.barang_img AS gambar_barang,
        ub.nama AS nama_buyer, COALESCE(b.updated_at, n.updated_at) AS tanggal_tawar,
@@ -191,7 +193,7 @@ JOIN user_tabel ub ON ub.user_id = n.user_id_buyer
 JOIN status_master sm ON sm.barang_id = b.barang_id
 JOIN status_tabel s ON s.status_id = sm.status_id;
 
-CREATE VIEW view_notifikasi_seller AS
+CREATE VIEW view_notifikasi_seller WITH (security_invoker = true) AS
 SELECT b.barang_id, bb.user_id AS user_id_buyer, b.user_id AS user_id_seller, b.nama_barang,
        s.status_barang, b.harga_barang, b.harga_tawar, b.barang_img AS gambar_barang,
        b.updated_at AS tanggal_tawar, b.tipe_barang, us.img AS profile_seller
@@ -200,5 +202,11 @@ JOIN barang_table b ON b.barang_id = bb.barang_id
 JOIN user_tabel us ON us.user_id = b.user_id
 JOIN status_master sm ON sm.barang_id = b.barang_id
 JOIN status_tabel s ON s.status_id = sm.status_id;
+
+-- Data hanya boleh diakses lewat backend Java (pemilik tabel). RLS tanpa policy menutup akses peran lain,
+-- misalnya lewat Neon Data API.
+FOR t IN SELECT tablename FROM pg_tables WHERE schemaname = current_schema() AND tableowner = current_user LOOP
+    EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', t.tablename);
+END LOOP;
 END
 $$
