@@ -41,4 +41,24 @@ public class MarketRequest {
         private String alamat;
         private String catatan;
     }
+
+    @Getter
+    @Setter
+    public static class Kirim {
+        private String kurir;
+        private String resi;
+    }
+
+    @Getter
+    @Setter
+    public static class Batal {
+        private String alasan;
+    }
+
+    @Getter
+    @Setter
+    public static class Ulas {
+        private Integer bintang;
+        private String komentar;
+    }
 }

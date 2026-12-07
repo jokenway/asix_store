@@ -10,7 +10,10 @@ import java.util.List;
 
 /**
  * Pesanan hasil checkout. Pembayaran hanya simulasi (dummy).
- * Status: MENUNGGU_PEMBAYARAN | DIBAYAR | BAYAR_DI_TEMPAT | DIBATALKAN
+ * Satu pesanan selalu berisi barang dari SATU penjual; checkout dengan beberapa
+ * penjual dipecah menjadi beberapa pesanan yang berbagi satu kode grup.
+ * Status: MENUNGGU_PEMBAYARAN | DIBAYAR | BAYAR_DI_TEMPAT
+ *       | DIKONFIRMASI | DISIAPKAN | DIKIRIM | SELESAI | DIBATALKAN
  * Metode: TUNAI | KARTU | VIRTUAL_ACCOUNT | TRANSFER_BANK
  */
 @Entity
@@ -25,6 +28,14 @@ public class Pesanan {
     @ManyToOne(optional = false)
     @JoinColumn(name = "buyer_id", nullable = false)
     private User buyer;
+    /** Penjual pemilik semua barang di pesanan ini. */
+    @Column(name = "seller_id")
+    private int sellerId;
+    @Column(name = "nama_seller")
+    private String namaSeller;
+    /** Menandai pesanan-pesanan yang lahir dari satu checkout yang sama. */
+    @Column(name = "grup")
+    private String grup;
     @Column(name = "metode_bayar")
     private String metodeBayar;
     @Column(name = "status")
@@ -47,6 +58,20 @@ public class Pesanan {
     private Date batasBayar;
     @Column(name = "dibayar_at")
     private Date dibayarAt;
+    @Column(name = "kurir")
+    private String kurir;
+    @Column(name = "resi")
+    private String resi;
+    @Column(name = "alasan_batal", length = 300)
+    private String alasanBatal;
+    @Column(name = "dikonfirmasi_at")
+    private Date dikonfirmasiAt;
+    @Column(name = "disiapkan_at")
+    private Date disiapkanAt;
+    @Column(name = "dikirim_at")
+    private Date dikirimAt;
+    @Column(name = "selesai_at")
+    private Date selesaiAt;
     @OneToMany(mappedBy = "pesanan", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<PesananItem> items = new ArrayList<>();
 }

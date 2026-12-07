@@ -6,7 +6,7 @@ Tanggal: 6 Desember 2026 · Cakupan: backend Spring Boot, frontend React, alur j
 
 | | Hasil |
 |---|---|
-| Test otomatis backend (JUnit + MockMvc, H2) | **41 lulus**, 0 gagal |
+| Test otomatis backend (JUnit + MockMvc, H2) | **53 lulus**, 0 gagal |
 | Test otomatis frontend (Vitest) | **25 lulus**, 0 gagal |
 | Lint frontend (ESLint) | 0 error |
 | Audit dependensi produksi (`npm audit --omit=dev`) | **0 celah** |
@@ -82,6 +82,12 @@ dan notifikasi orang lain tidak bisa diakses; jumlah negatif ditolak; penjual ti
 - `BarangTest` (11): pasang barang valid tanpa batas 4, harga/nama/merk/tipe tidak valid, foto bukan
   gambar, foto 1,5 MB, update tidak memindahkan pemilik, update tanpa foto, stok 0 → habis, 404,
   hapus barang beserta tawaran/wishlist/keranjang.
+- `OrderFlowTest` (12): checkout lintas penjual dipecah per toko dengan satu pembayaran; penjualan
+  tidak bocor antar toko; rantai konfirmasi → disiapkan → dikirim → diterima; urutan langkah dijaga;
+  kurir dan resi wajib (kecuali diantar sendiri); penjual lain ditolak; pembatalan dua arah dan
+  pengembalian stok; batal tertutup setelah dikirim; COD lunas saat barang diterima; ulasan hanya
+  setelah selesai, satu kali, ikut rata-rata; respons sesudah aksi membawa keadaan ulasan; ulasan
+  orang lain ditolak.
 - `MarketFlowTest` (10): alur lengkap tawar → balas → terima → checkout VA → bayar; stok habis
   menutup tawaran lain dan batal mengembalikan stok; diskon; batas stok keranjang; jumlah hasil tawar
   terkunci; aturan tawaran dan harga balik; checkout kartu (hanya 4 digit disimpan); pesanan orang

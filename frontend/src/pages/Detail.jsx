@@ -17,7 +17,62 @@ import {
 import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { useShop } from '../lib/shop'
-import { STATUS_TAWAR, formatRupiah, imageSrc, tipeLabel } from '../lib/format'
+import { Bintang } from '../components/Pesanan'
+import { STATUS_TAWAR, formatRupiah, formatTanggal, imageSrc, tipeLabel } from '../lib/format'
+
+/** Rata-rata bintang dan daftar ulasan sebuah barang. Terbuka untuk siapa saja. */
+function Ulasan({ barangId }) {
+  const [data, setData] = useState(null)
+  useEffect(() => {
+    let batal = false
+    api
+      .ulasanBarang(barangId)
+      .then(({ data: d }) => {
+        if (!batal) setData(d)
+      })
+      .catch(() => {
+        if (!batal) setData({ jumlahUlasan: 0, daftar: [] })
+      })
+    return () => {
+      batal = true
+    }
+  }, [barangId])
+
+  if (!data) return <div className="skeleton" style={{ height: 90, marginTop: 14 }} />
+
+  return (
+    <div className="panel" style={{ marginTop: 14 }}>
+      <div className="row between wrap gap-8" style={{ marginBottom: 12 }}>
+        <h3 style={{ fontSize: 18 }}>Ulasan pembeli</h3>
+        {data.jumlahUlasan > 0 && (
+          <div className="row gap-8" style={{ alignItems: 'center' }}>
+            <Bintang nilai={data.rataRata} size={16} />
+            <b>{Number(data.rataRata).toFixed(1)}</b>
+            <span className="small muted">({data.jumlahUlasan})</span>
+          </div>
+        )}
+      </div>
+      {data.jumlahUlasan === 0 ? (
+        <p className="muted small">
+          Belum ada ulasan. Ulasan hanya bisa ditulis pembeli yang pesanannya sudah diterima.
+        </p>
+      ) : (
+        <div className="stack gap-12">
+          {data.daftar.map((u) => (
+            <div key={u.ulasanId} className="ulasan-item">
+              <div className="row gap-8 wrap" style={{ alignItems: 'center' }}>
+                <Bintang nilai={u.bintang} size={14} />
+                <b className="small">{u.namaBuyer}</b>
+                <span className="small muted">{formatTanggal(u.createdAt)}</span>
+              </div>
+              {u.komentar && <p style={{ margin: '4px 0 0' }}>{u.komentar}</p>}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
 
 function TawarModal({ item, jumlahAwal, open, onClose, onDone }) {
   const [value, setValue] = useState('')
@@ -348,6 +403,8 @@ export default function Detail() {
               <dd>{stok}</dd>
             </dl>
           </div>
+
+          <Ulasan barangId={item.barangId} />
 
           <div className="panel row gap-12" style={{ marginTop: 14, marginBottom: 64 }}>
             <Avatar name={item.namaSeller} img={item.profilePenjual} size="lg" />

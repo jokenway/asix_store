@@ -67,6 +67,9 @@ public class DataAwalPostgres extends OncePerRequestFilter {
         synchronized (this) {
             if (siap) return;
             jdbc.execute(new String(baca("schema-postgres.sql"), StandardCharsets.UTF_8));
+            // Database yang sudah terisi tidak tersentuh skrip di atas, jadi perubahan skema
+            // menyusul lewat berkas migrasi yang aman dijalankan berulang.
+            jdbc.execute(new String(baca("migrasi-postgres.sql"), StandardCharsets.UTF_8));
             // Kunci development ada di kode publik, jadi tidak boleh dipakai di sini. Semua server memakai kunci yang sama dari database.
             if (!JwtConfig.adaDiEnv()) {
                 byte[] acak = new byte[48];

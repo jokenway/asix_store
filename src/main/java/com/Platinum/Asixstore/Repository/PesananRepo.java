@@ -12,4 +12,8 @@ import java.util.List;
 @Transactional
 public interface PesananRepo extends JpaRepository<Pesanan, Integer> {
     List<Pesanan> findByBuyerUserIdOrderByPesananIdDesc(int buyerId);
+
+    List<Pesanan> findBySellerIdOrderByPesananIdDesc(int sellerId);
+
+    List<Pesanan> findByGrupOrderByPesananIdAsc(String grup);
 }

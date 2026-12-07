@@ -88,8 +88,17 @@ export default function Checkout() {
         /* abaikan */
       }
       refresh()
-      toast(data.status === 'DIBAYAR' ? 'Pembayaran berhasil' : 'Pesanan dibuat')
-      navigate(`/pesanan/${data.pesananId}`, { replace: true })
+      // Barang dari beberapa penjual dipecah jadi beberapa pesanan; arahkan ke daftar
+      // supaya pembeli melihat semuanya, bukan cuma yang pertama.
+      const banyak = (data.jumlahPesanan || 1) > 1
+      toast(
+        banyak
+          ? `Pesanan dibuat dan dipecah jadi ${data.jumlahPesanan} pesanan, satu per penjual`
+          : data.status === 'DIBAYAR'
+            ? 'Pembayaran berhasil'
+            : 'Pesanan dibuat',
+      )
+      navigate(banyak ? '/pesanan' : `/pesanan/${data.pesananId}`, { replace: true })
     } catch (err) {
       setErrors({ form: err.message })
     } finally {

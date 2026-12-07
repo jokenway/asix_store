@@ -34,6 +34,9 @@ const paths = {
   clock: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0 M12 7v5l3 3',
   receipt: 'M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-2-2-3 2 M9 7h6 M9 11h6 M13 15h2',
   repeat: 'M4 12V9a3 3 0 0 1 3-3h13l-3-3 M20 6l-3 3 M20 12v3a3 3 0 0 1-3 3H4l3 3 M4 18l3-3',
+  box: 'M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z M4 7.5l8 4.5 8-4.5 M12 12v9',
+  truck: 'M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M5 17H3V6a1 1 0 0 1 1-1h10v12H9 M14 9h4l3 4v4h-2',
+  star: 'M12 3.5l2.6 5.3 5.9.9-4.25 4.15 1 5.85L12 16.95 6.75 19.7l1-5.85L3.5 9.7l5.9-.9L12 3.5z',
 }
 
 export default function Icon({ name, size = 20, stroke = 1.75, className, style }) {

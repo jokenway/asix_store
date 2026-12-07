@@ -12,6 +12,7 @@ import Home from './pages/Home'
 import MyShop from './pages/MyShop'
 import Notifications from './pages/Notifications'
 import Offers from './pages/Offers'
+import Invoice from './pages/Invoice'
 import { OrderDetail, OrderList } from './pages/Orders'
 import Profile from './pages/Profile'
 import SellForm from './pages/SellForm'
@@ -71,6 +72,7 @@ export default function App() {
         <Route path="tawaran" element={<RequireAuth role="BUYER"><Offers /></RequireAuth>} />
         <Route path="pesanan" element={<RequireAuth role="BUYER"><OrderList /></RequireAuth>} />
         <Route path="pesanan/:id" element={<RequireAuth><OrderDetail /></RequireAuth>} />
+        <Route path="pesanan/:id/struk" element={<RequireAuth><Invoice /></RequireAuth>} />
         <Route path="pembelian" element={<Navigate to="/pesanan" replace />} />
         <Route path="toko" element={<RequireAuth role="SELLER"><MyShop /></RequireAuth>} />
         <Route path="jual" element={<RequireAuth role="SELLER"><SellForm /></RequireAuth>} />
