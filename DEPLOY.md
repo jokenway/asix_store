@@ -16,17 +16,14 @@ atau "tidur". Untuk portofolio ini justru praktis: demo selalu kembali bersih.
 
 ## 0. Persiapan
 
-1. Commit dan push semua perubahan ke GitHub (`Eliezerya/asix-store`).
-2. **Riwayat git berisi password database Heroku lama** (commit `da71517`,
-   `src/main/resources/application-staging.properties`). Sebelum repo dibuat publik:
-   - kalau database itu masih aktif, ganti password-nya di Heroku; dan
-   - pertimbangkan membuat repo portofolio baru dari kondisi terakhir (tanpa riwayat lama),
-     karena menghapus satu password dari riwayat git butuh menulis ulang riwayat.
+1. Commit dan push semua perubahan ke GitHub (`jokenway/asix_store`).
+2. Repo ini dibuat dari kondisi terakhir proyek, tanpa riwayat repo lama, jadi password database
+   lama tidak ikut terbawa. Kalau database lama itu masih aktif, password-nya tetap perlu diganti.
 
 ## 1. Backend di Render
 
 1. Masuk ke <https://dashboard.render.com> dan hubungkan akun GitHub.
-2. **New → Blueprint**, pilih repo `asix-store`. Render membaca `render.yaml` dan membuat
+2. **New → Blueprint**, pilih repo `asix_store`. Render membaca `render.yaml` dan membuat
    layanan web **asix-store-api** (Docker, gratis) dengan:
    - `JWT_SECRET`: dibuat acak otomatis oleh Render (kunci tanda tangan token login);
    - `SPRING_PROFILES_ACTIVE=staging`.
@@ -41,7 +38,7 @@ atau "tidur". Untuk portofolio ini justru praktis: demo selalu kembali bersih.
 
 1. Kalau alamat Render **bukan** `https://asix-store-api.onrender.com`, ubah `destination`
    di `frontend/vercel.json`, commit, dan push.
-2. Masuk ke <https://vercel.com>, **Add New → Project**, pilih repo `asix-store`.
+2. Masuk ke <https://vercel.com>, **Add New → Project**, pilih repo `asix_store`.
 3. **Root Directory: `frontend`** (penting). Framework otomatis terdeteksi sebagai Vite;
    build command `npm run build`, output `dist`.
 4. **Deploy**. Hasilnya mis. `https://asix-store.vercel.app`.
