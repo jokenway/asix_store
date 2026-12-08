@@ -54,5 +54,16 @@ CREATE INDEX IF NOT EXISTS ulasan_seller_id_idx ON ulasan (seller_id);
 -- Tabel baru ikut ditutup dari akses langsung, sama seperti tabel lain.
 ALTER TABLE ulasan ENABLE ROW LEVEL SECURITY;
 
+-- Catatan perubahan DATA yang hanya boleh berjalan satu kali (bukan setiap server menyala).
+CREATE TABLE IF NOT EXISTS migrasi_data (nama varchar(100) PRIMARY KEY, dijalankan_at timestamp NOT NULL DEFAULT now());
+ALTER TABLE migrasi_data ENABLE ROW LEVEL SECURITY;
+
+-- 2026-12-08: stok semua barang diatur menjadi 10; barang yang habis terjual tersedia lagi.
+INSERT INTO migrasi_data (nama) VALUES ('2026-12-08-stok-10') ON CONFLICT DO NOTHING;
+IF FOUND THEN
+    UPDATE barang_table SET stok = 10;
+    UPDATE status_master SET status_id = 1 WHERE status_id = 2;
+END IF;
+
 END
 $$
