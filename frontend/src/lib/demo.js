@@ -22,8 +22,8 @@ const BARANG = [
   [2, 'Yamaha C40 Klasik', 'Yamaha', 'C40', 'GITAR', 'gitar-yamaha-c40.svg', 1150000, 4, 990000, 'Gitar klasik senar nilon untuk belajar. Leher lebar dan nyaman untuk fingerstyle.'],
   [2, 'Ibanez GRG121 Elektrik Hitam', 'Ibanez', 'GRG121', 'GITAR', 'gitar-ibanez-grg.svg', 3600000, 1, 3350000, 'Gitar elektrik hitam dengan leher tipis dan cepat. Pas untuk rock dan metal.'],
   [2, 'Epiphone Les Paul Special Merah', 'Epiphone', 'Les Paul Special', 'GITAR', 'gitar-epiphone-lp.svg', 4200000, 1, null, 'Gitar elektrik single cutaway dengan 2 humbucker. Suara tebal, hardware emas.'],
-  [1, 'Capo Kyser Quick-Change Hitam', 'Kyser', 'KG6B', 'AKSESORIS', 'capo-kyser-hitam.svg', 250000, 8, 199000, 'Capo pegas untuk gitar akustik dan elektrik. Pindah fret dengan satu tangan.'],
-  [2, 'Capo Alice A007D Emas', 'Alice', 'A007D', 'AKSESORIS', 'capo-alice-emas.svg', 45000, 15, null, 'Capo klip warna emas dengan sekrup penyetel tekanan. Ringan dan murah.'],
+  [1, 'Capo Kyser Quick-Change Hitam', 'Kyser', 'KG6B', 'AKSESORIS', 'capo-kyser-hitam.jpg', 250000, 8, 199000, 'Capo pegas untuk gitar akustik dan elektrik. Pindah fret dengan satu tangan.'],
+  [2, 'Capo Alice A007D Emas', 'Alice', 'A007D', 'AKSESORIS', 'capo-alice-emas.jpg', 45000, 15, null, 'Capo klip warna emas dengan sekrup penyetel tekanan. Ringan dan murah.'],
 ]
 
 const now = () => new Date().toISOString()

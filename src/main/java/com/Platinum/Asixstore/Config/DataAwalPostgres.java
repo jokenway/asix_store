@@ -83,8 +83,19 @@ public class DataAwalPostgres extends OncePerRequestFilter {
                     if (!sudahTerisi()) isi();
                 });
             }
+            gantiFotoCapo();
             siap = true;
         }
+    }
+
+    /** 2026-12-08: foto dua capo contoh diganti, satu kali saja, di database yang sudah terisi. */
+    private void gantiFotoCapo() {
+        tx.executeWithoutResult(s -> {
+            if (jdbc.update("INSERT INTO migrasi_data (nama) VALUES ('2026-12-08-foto-capo') ON CONFLICT DO NOTHING") == 0) return;
+            String sql = "UPDATE barang_table SET barang_img = ? WHERE nama_barang = ? AND user_id = (SELECT user_id FROM user_tabel WHERE email = ?)";
+            jdbc.update(sql, baca("seed/capo-kyser-hitam.jpg"), "Capo Kyser Quick-Change Hitam", "penjual@asix.test");
+            jdbc.update(sql, baca("seed/capo-alice-emas.jpg"), "Capo Alice A007D Emas", "rina@asix.test");
+        });
     }
 
     private boolean sudahTerisi() {

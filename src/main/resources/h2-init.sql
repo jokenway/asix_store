@@ -113,11 +113,11 @@ SELECT user_id, 'Epiphone Les Paul Special Merah', 'Epiphone', 'Les Paul Special
 FROM user_tabel WHERE email = 'rina@asix.test';
 INSERT INTO barang_table (user_id, nama_barang, merk, seri, deskripsi, tipe_barang, barang_img, harga_barang, harga_tawar, stok, harga_diskon, created_at)
 SELECT user_id, 'Capo Kyser Quick-Change Hitam', 'Kyser', 'KG6B', 'Capo pegas untuk gitar akustik dan elektrik. Pindah fret dengan satu tangan.', 'AKSESORIS',
-       FILE_READ('classpath:seed/capo-kyser-hitam.svg'), 250000, 250000, 8, 199000, NOW()
+       FILE_READ('classpath:seed/capo-kyser-hitam.jpg'), 250000, 250000, 8, 199000, NOW()
 FROM user_tabel WHERE email = 'penjual@asix.test';
 INSERT INTO barang_table (user_id, nama_barang, merk, seri, deskripsi, tipe_barang, barang_img, harga_barang, harga_tawar, stok, harga_diskon, created_at)
 SELECT user_id, 'Capo Alice A007D Emas', 'Alice', 'A007D', 'Capo klip warna emas dengan sekrup penyetel tekanan. Ringan dan murah.', 'AKSESORIS',
-       FILE_READ('classpath:seed/capo-alice-emas.svg'), 45000, 45000, 15, NULL, NOW()
+       FILE_READ('classpath:seed/capo-alice-emas.jpg'), 45000, 45000, 15, NULL, NOW()
 FROM user_tabel WHERE email = 'rina@asix.test';
 
 INSERT INTO status_master (barang_id, status_id) SELECT barang_id, 1 FROM barang_table;
